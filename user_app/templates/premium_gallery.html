@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireLens - Add Photographer</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+          <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/><path d='M20 7h-1.05l-1.2-1.6a1 1 0 0 0-.8-.4H7.05a1 1 0 0 0-.8.4L5.05 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>">
+    <style>
+        /* Your existing CSS styles here */
+        :root {
+            --primary-dark: #0A1931;
+            --primary-light: #185ADB;
+            --accent-gold: #FFC947;
+            --neutral-light: #F8F9FA;
+            --neutral-dark: #212529;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--neutral-dark);
+            background-color: var(--neutral-light);
+        }
+
+        /* ... include all your existing CSS styles ... */
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">HireLens</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'gallery' %}">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'add_photographer' %}">Add Photographer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-5 fw-bold">Add Photographer</h1>
+                    <p class="lead mb-0">Promote talented photographers on the HireLens platform</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="{% url 'index' %}" class="btn btn-outline-light">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Add Photographer Form -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="form-container">
+                    <form method="POST" enctype="multipart/form-data" id="addPhotographerForm">
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Basic Information</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="name" class="form-label required">Photographer Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter full name" required>
+                                    <div class="invalid-feedback">
+                                        Please provide the photographer's name.
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <label for="location" class="form-label required">Location</label>
+                                    <input type="text" class="form-control" id="location" name="location" placeholder="City, Country" required>
+                                    <div class="invalid-feedback">
+                                        Please provide the photographer's location.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com">
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="bio" class="form-label required">Bio/Description</label>
+                                <textarea class="form-control" id="bio" name="bio" rows="3" placeholder="Describe the photographer's style, experience, and approach" required></textarea>
+                                <div class="invalid-feedback">
+                                    Please provide a bio for the photographer.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Professional Details Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Professional Details</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="skills" class="form-label required">Skills/Specialties</label>
+                                    <input type="text" class="form-control" id="skills" name="skills" placeholder="e.g., Wedding, Portrait, Landscape" required>
+                                    <div class="invalid-feedback">
+                                        Please specify the photographer's skills.
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <label for="experience" class="form-label required">Years of Experience</label>
+                                    <input type="number" class="form-control" id="experience" name="experience" min="0" max="50" placeholder="5" required>
+                                    <div class="invalid-feedback">
+                                        Please specify years of experience.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="device" class="form-label">Camera Equipment</label>
+                                    <input type="text" class="form-control" id="device" name="device" placeholder="e.g., Canon EOS R5, Sony A7III">
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <label for="rating" class="form-label">Rating (1-5)</label>
+                                    <select class="form-select" id="rating" name="rating">
+                                        <option value="5">5 Stars</option>
+                                        <option value="4.5">4.5 Stars</option>
+                                        <option value="4" selected>4 Stars</option>
+                                        <option value="3.5">3.5 Stars</option>
+                                        <option value="3">3 Stars</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="is_verified" name="is_verified">
+                                    <label class="form-check-label" for="is_verified">
+                                        Mark as Verified Photographer
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Profile Image Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Profile Image</h3>
+                            
+                            <div class="mb-4">
+                                <label for="profile_image" class="form-label required">Upload Profile Image</label>
+                                <input class="form-control" type="file" id="profile_image" name="profile_image" accept="image/*" required>
+                                <div class="invalid-feedback">
+                                    Please select a profile image.
+                                </div>
+                                
+                                <div class="image-preview-container mt-3">
+                                    <div id="profilePreviewPlaceholder" class="preview-placeholder">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <p class="text-muted mb-0">Profile image preview will appear here</p>
+                                    <img id="profileImagePreview" class="image-preview" alt="Profile preview">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Portfolio Images Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Portfolio Images</h3>
+                            
+                            <div class="mb-4">
+                                <label for="portfolio_images" class="form-label">Upload Portfolio Images</label>
+                                <input class="form-control" type="file" id="portfolio_images" name="portfolio_images" accept="image/*" multiple>
+                                <small class="form-text text-muted">Select multiple images to showcase the photographer's work</small>
+                                
+                                <div class="portfolio-preview" id="portfolioPreview">
+                                    <!-- Portfolio images will appear here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mt-4">
+                            <button type="reset" class="btn btn-secondary">Reset Form</button>
+                            <button type="submit" class="btn btn-primary">Add Photographer</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Recently Added Preview -->
+                <div class="mt-5">
+                    <h3 class="section-title">Recently Added Photographers</h3>
+                    <div class="row">
+                        {% if recent_photographers %}
+                            {% for photographer in recent_photographers %}
+                            <div class="col-md-6 col-lg-3 mb-4">
+                                <div class="card h-100">
+                                    {% if photographer.profile_image %}
+                                    <img src="{{ photographer.profile_image }}" class="card-img-top" alt="{{ photographer.name }}" style="height: 200px; object-fit: cover;">
+                                    {% else %}
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                        <i class="fas fa-user fa-3x text-muted"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ photographer.name }}</h5>
+                                        <p class="card-text text-muted small">{{ photographer.skills }}</p>
+                                        <p class="card-text"><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>{{ photographer.location }}</small></p>
+                                        <div class="text-warning mb-2">
+                                            {% with ''|center:photographer.rating as range %}
+                                            {% for i in range %}
+                                                <i class="fas fa-star"></i>
+                                            {% endfor %}
+                                            {% endwith %}
+                                            <span class="text-dark ms-1">{{ photographer.rating }}</span>
+                                        </div>
+                                        {% if photographer.is_verified %}
+                                        <span class="badge bg-primary mb-2">Verified</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="col-12">
+                                <p class="text-muted text-center py-4">No photographers added yet. Add your first photographer!</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 HireLens. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // JavaScript for image preview functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileImageInput = document.getElementById('profile_image');
+            const profileImagePreview = document.getElementById('profileImagePreview');
+            const profilePreviewPlaceholder = document.getElementById('profilePreviewPlaceholder');
+            const portfolioImagesInput = document.getElementById('portfolio_images');
+            const portfolioPreview = document.getElementById('portfolioPreview');
+            
+            // Profile image preview
+            profileImageInput.addEventListener('change', function() {
+                const file = this.files[0];
+                
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.addEventListener('load', function() {
+                        profileImagePreview.src = reader.result;
+                        profileImagePreview.style.display = 'block';
+                        profilePreviewPlaceholder.style.display = 'none';
+                    });
+                    
+                    reader.readAsDataURL(file);
+                } else {
+                    profileImagePreview.style.display = 'none';
+                    profilePreviewPlaceholder.style.display = 'block';
+                }
+            });
+            
+            // Portfolio images preview
+            portfolioImagesInput.addEventListener('change', function() {
+                const files = this.files;
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        const portfolioItem = document.createElement('div');
+                        portfolioItem.className = 'portfolio-item';
+                        
+                        portfolioItem.innerHTML = `
+                            <img src="${event.target.result}" alt="Portfolio image">
+                            <button type="button" class="remove-portfolio">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        
+                        portfolioPreview.appendChild(portfolioItem);
+                        
+                        // Add event listener to remove button
+                        portfolioItem.querySelector('.remove-portfolio').addEventListener('click', function() {
+                            portfolioItem.remove();
+                        });
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

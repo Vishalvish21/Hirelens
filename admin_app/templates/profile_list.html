@@ -1,0 +1,223 @@
+{% extends 'admin_dash.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="card shadow-sm border-0 rounded">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Photographers List</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Brand Name</th>
+                            <th>Photographer Name</th>
+                            <th>Skills</th>
+                            <th>Experience</th>
+                            <th>Verified</th>
+                            <th>Location</th>
+                            <th>Device</th>
+                            <th>Rating</th>
+                            <th>Images</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{ i.id }}</td>
+                            <td>{{ i.brand_name }}</td>
+                            <td>
+                                {{ i.name }}
+                                {% if i.is_verified %}
+                                <span class="verified-badge" title="Verified Photographer">
+                                    <i class="fas fa-badge-check text-primary"></i>
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>{{ i.skills }}</td>
+                            <td>
+                                <span class="experience-badge" data-experience="{{ i.experience }}">
+                                    {{ i.experience }} years
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                {% if i.is_verified %}
+                                <span class="badge bg-success">Verified</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Not Verified</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ i.location }}</td>
+                            <td>{{ i.device_name }}</td>
+                            <td>
+                                <div class="rating-display">
+                                    {% with rating=i.rating %}
+                                    {% if rating >= 1 %}
+                                    <span class="star filled">★</span>
+                                    {% else %}
+                                    <span class="star">★</span>
+                                    {% endif %}
+                                    {% if rating >= 2 %}
+                                    <span class="star filled">★</span>
+                                    {% else %}
+                                    <span class="star">★</span>
+                                    {% endif %}
+                                    {% if rating >= 3 %}
+                                    <span class="star filled">★</span>
+                                    {% else %}
+                                    <span class="star">★</span>
+                                    {% endif %}
+                                    {% if rating >= 4 %}
+                                    <span class="star filled">★</span>
+                                    {% else %}
+                                    <span class="star">★</span>
+                                    {% endif %}
+                                    {% if rating >= 5 %}
+                                    <span class="star filled">★</span>
+                                    {% else %}
+                                    <span class="star">★</span>
+                                    {% endif %}
+                                    <small class="rating-value">({{ rating }})</small>
+                                    {% endwith %}
+                                </div>
+                            </td>
+                            <td>
+                                <img src="{{ i.profile_image.url }}" alt="Profile Image"
+                                    class="table-img img-thumbnail">
+                            </td>
+                            <td class="text-center">
+                                <!-- Edit Button -->
+                                <a href="{% url 'edit_profile' id=i.id %}" class="btn btn-edit btn-xs me-1"
+                                    title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <!-- Delete Button -->
+                                <a href="{% url 'delete_profile' id=i.id %}" class="btn btn-delete btn-xs"
+                                    title="Delete"
+                                    onclick="return confirm('Are you sure you want to delete this profile?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="11" class="text-center text-muted py-3">No photographers found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Table Images */
+    .table-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+    }
+
+    /* Small Button Base */
+    .btn-xs {
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    /* Edit Button - Gradient Premium Look */
+    .btn-edit {
+        background: linear-gradient(135deg, #2c51f5 0%, #764ba2 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Delete Button - Premium Red */
+    .btn-delete {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-delete:hover {
+        background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Rating Display */
+    .rating-display {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .star {
+        color: #ddd;
+        font-size: 16px;
+    }
+
+    .star.filled {
+        color: #ffc107;
+    }
+
+    .rating-value {
+        margin-left: 5px;
+        color: #666;
+        font-size: 12px;
+    }
+
+    /* Verification Badge */
+    .verified-badge {
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+    /* Experience Badges */
+    .experience-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        color: white;
+    }
+
+    .experience-badge[data-experience="0-1"] {
+        background-color: #6c757d;
+    }
+
+    .experience-badge[data-experience="1-3"] {
+        background-color: #17a2b8;
+    }
+
+    .experience-badge[data-experience="3-5"] {
+        background-color: #28a745;
+    }
+
+    .experience-badge[data-experience="5-7"] {
+        background-color: #ffc107;
+        color: #000;
+    }
+
+    .experience-badge[data-experience="7-10"] {
+        background-color: #fd7e14;
+    }
+
+    .experience-badge[data-experience="10+"] {
+        background-color: #dc3545;
+    }
+</style>
+{% endblock %}

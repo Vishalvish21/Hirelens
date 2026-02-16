@@ -1,0 +1,67 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Photographers You Follow</h3>
+        <span class="badge bg-primary">{{ followed_photographers|length }} Photographers</span>
+    </div>
+    
+    <div class="row">
+        {% for follow in followed_photographers %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-img-container" style="height: 200px; overflow: hidden;">
+                    {% if follow.following_photographer.profile_image %}
+                        <img src="{{ follow.following_photographer.profile_image.url }}" 
+                             class="card-img-top h-100" 
+                             alt="{{ follow.following_photographer.user.get_full_name }}"
+                             style="object-fit: cover;">
+                    {% else %}
+                        <div class="card-img-top h-100 bg-light d-flex align-items-center justify-content-center">
+                            <i class="fas fa-camera fa-3x text-muted"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">
+                        {% if follow.following_photographer.user.get_full_name %}
+                            {{ follow.following_photographer.user.get_full_name }}
+                        {% else %}
+                            {{ follow.following_photographer.user.username }}
+                        {% endif %}
+                    </h5>
+                    
+                    {% if follow.following_photographer.bio %}
+                        <p class="card-text text-muted">{{ follow.following_photographer.bio|truncatechars:80 }}</p>
+                    {% endif %}
+                    
+                    {% if follow.following_photographer.photographer %}
+                        <a href="{% url 'photographer_profile' follow.following_photographer.photographer.id %}" 
+                           class="btn btn-primary btn-sm">
+                            View Profile
+                        </a>
+                    {% else %}
+                        <span class="text-muted small">Profile not available</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-muted small">
+                    Following since {{ follow.created_at|date:"M d, Y" }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-user-friends fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">Not Following Anyone Yet</h4>
+                <p class="text-muted">Start following photographers to see their profiles here.</p>
+                <a href="{% url 'some_photographers_list_url' %}" class="btn btn-primary">
+                    Discover Photographers
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

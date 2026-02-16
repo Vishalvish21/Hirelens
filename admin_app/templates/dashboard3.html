@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photography Admin Dashboard</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+  <!-- DataTables -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+        <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+
+  <style>
+    :root{
+      --sidebar-w: 260px;
+      --accent: #6f42c1;
+      --muted-bg: #f7f8fb;
+    }
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--muted-bg);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: linear-gradient(180deg,#0f1724, #0b1220);
+      color: #fff;
+      overflow-y: auto;
+      z-index: 1020;
+    }
+    .sidebar .brand {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .sidebar .nav-link {
+      color: rgba(255,255,255,0.9);
+      padding: .75rem 1.25rem;
+      border-radius: .5rem;
+      margin: .25rem .5rem;
+    }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      background: rgba(255,255,255,0.03);
+    }
+    .sidebar .small-muted { color: rgba(255,255,255,0.6); font-size:.85rem; }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      padding: 1.25rem;
+    }
+
+    /* Widgets */
+    .stat-card {
+      border-radius: .75rem;
+      min-height: 120px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card .stat-icon {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      font-size: 2.2rem;
+      opacity: .14;
+    }
+
+    /* data table container */
+    .table-card { border-radius:.75rem; }
+
+    /* compact table buttons */
+    .small-btn { padding: .25rem .5rem; font-size:.85rem; }
+
+    /* responsive tweaks */
+    @media (max-width: 991.98px) {
+      .sidebar { transform: translateX(-100%); transition: transform .25s ease; }
+      .sidebar.show { transform: translateX(0); }
+      .main { margin-left: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-camera-retro fa-2x" style="color: #ffd166;"></i>
+      <div>
+        <div style="font-weight:700; font-size:1.05rem;">PhotoAdmin</div>
+        <div class="small-muted">Platform Control Panel</div>
+      </div>
+    </div>
+
+    <nav class="nav flex-column p-2 mt-2">
+      <a class="nav-link active" href="#" data-target="dashboard"><i class="fa-solid fa-gauge-high me-2"></i> Dashboard</a>
+      <a class="nav-link" href="#" data-target="admin-profile"><i class="fa-solid fa-user-gear me-2"></i> Admin Profile & Settings</a>
+      <a class="nav-link" href="#" data-target="users"><i class="fa-solid fa-users me-2"></i> User Management</a>
+      <a class="nav-link" href="#" data-target="photographers"><i class="fa-solid fa-id-badge me-2"></i> Photographer Management</a>
+      <a class="nav-link" href="#" data-target="bookings"><i class="fa-solid fa-calendar-check me-2"></i> Booking & Job Management</a>
+      <a class="nav-link" href="#" data-target="portfolio"><i class="fa-solid fa-image me-2"></i> Portfolio Moderation</a>
+      <a class="nav-link" href="#" data-target="payments"><i class="fa-solid fa-credit-card me-2"></i> Payments & Subscriptions</a>
+      <a class="nav-link" href="#" data-target="analytics"><i class="fa-solid fa-chart-line me-2"></i> Analytics & Reports</a>
+      <a class="nav-link" href="#" data-target="messages"><i class="fa-solid fa-envelope me-2"></i> Messaging & Notifications</a>
+      <a class="nav-link" href="#" data-target="reviews"><i class="fa-solid fa-star me-2"></i> Reviews & Ratings</a>
+      <a class="nav-link" href="#" data-target="security"><i class="fa-solid fa-shield-halved me-2"></i> Security & Access Control</a>
+    </nav>
+
+    <div class="p-3 mt-auto">
+      <div class="small-muted">Version 1.0 • 2025</div>
+      <div class="small-muted mt-2">© PhotoAdmin</div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded p-2 mb-3">
+      <div class="container-fluid px-2">
+        <button class="btn btn-outline-secondary d-lg-none me-2" id="btnToggleSidebar"><i class="fa fa-bars"></i></button>
+
+        <form class="d-flex w-50 me-auto" role="search" onsubmit="return false;">
+          <div class="input-group">
+            <input id="globalSearch" class="form-control form-control-sm" placeholder="Search users, photographers, bookings..." />
+            <button class="btn btn-sm btn-primary" type="button"><i class="fa fa-search"></i></button>
+          </div>
+        </form>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#announceModal"><i class="fa fa-bullhorn me-1"></i> Announce</button>
+
+          <div class="dropdown">
+            <a class="text-dark text-decoration-none" href="#" data-bs-toggle="dropdown">
+              <i class="fa fa-bell me-1"></i><span class="badge bg-danger" id="notifCount">3</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" style="width:300px;">
+              <li class="dropdown-header">Notifications</li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item small" href="#">New booking: John → Anna</a></li>
+              <li><a class="dropdown-item small" href="#">Photographer joined: Maya</a></li>
+              <li><a class="dropdown-item small" href="#">Subscription payment received</a></li>
+            </ul>
+          </div>
+
+          <div class="dropdown">
+            <a class="d-flex align-items-center text-dark text-decoration-none" href="#" data-bs-toggle="dropdown">
+              <img src="https://i.pravatar.cc/40?img=12" class="rounded-circle me-2" alt="admin">
+              <div class="d-none d-md-block text-start">
+                <div style="font-size:.95rem; font-weight:600;">Admin</div>
+                <div class="small text-muted">super@photo.com</div>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <section id="section-dashboard">
+      <!-- Widgets -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-3 col-md-6">
+          <div class="p-3 stat-card bg-gradient" style="background: linear-gradient(135deg,#4f46e5,#06b6d4);">
+            <div class="d-flex flex-column">
+              <div class="text-white small">Total Users</div>
+              <div class="d-flex align-items-end justify-content-between">
+                <h3 id="statUsers">1,542</h3>
+                <i class="fa-solid fa-users stat-icon"></i>
+              </div>
+              <div class="small text-white-50">Active: 1,280 • New (30d): 66</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="p-3 stat-card" style="background: linear-gradient(135deg,#0ea5a4,#14b8a6);">
+            <div class="d-flex flex-column">
+              <div class="text-white small">Photographers</div>
+              <div class="d-flex align-items-end justify-content-between">
+                <h3 id="statPhotogs">412</h3>
+                <i class="fa-solid fa-camera-retro stat-icon"></i>
+              </div>
+              <div class="small text-white-50">Verified: 198 • Pending: 24</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="p-3 stat-card" style="background: linear-gradient(135deg,#f59e0b,#f97316);">
+            <div class="d-flex flex-column">
+              <div class="text-white small">Bookings (30d)</div>
+              <div class="d-flex align-items-end justify-content-between">
+                <h3 id="statBookings">198</h3>
+                <i class="fa-solid fa-calendar-check stat-icon"></i>
+              </div>
+              <div class="small text-white-50">Completed: 165 • Pending: 33</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="p-3 stat-card" style="background: linear-gradient(135deg,#ef4444,#dc2626);">
+            <div class="d-flex flex-column">
+              <div class="text-white small">Revenue (30d)</div>
+              <div class="d-flex align-items-end justify-content-between">
+                <h3 id="statRevenue">$12,840</h3>
+                <i class="fa-solid fa-dollar-sign stat-icon"></i>
+              </div>
+              <div class="small text-white-50">Subscriptions + commissions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+          <div class="card table-card shadow-sm">
+            <div class="card-header d-flex align-items-center justify-content-between">
+              <h6 class="mb-0">Revenue & Bookings (Last 12 months)</h6>
+              <div class="small text-muted">Updated: <span id="lastUpdated">2025-09-27</span></div>
+            </div>
+            <div class="card-body">
+              <canvas id="revenueChart" height="140"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card table-card shadow-sm">
+            <div class="card-header">
+              <h6 class="mb-0">Top Categories</h6>
+            </div>
+            <div class="card-body">
+              <canvas id="categoryDonut" height="250"></canvas>
+              <div class="mt-2">
+                <div class="d-flex justify-content-between small"><span>Wedding</span><span>42%</span></div>
+                <div class="d-flex justify-content-between small"><span>Portrait</span><span>22%</span></div>
+                <div class="d-flex justify-content-between small"><span>Events</span><span>18%</span></div>
+                <div class="d-flex justify-content-between small"><span>Commercial</span><span>11%</span></div>
+                <div class="d-flex justify-content-between small"><span>Other</span><span>7%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Bookings Table -->
+      <div class="card table-card mb-3 shadow-sm">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">Latest Bookings</h6>
+          <div>
+            <button class="btn btn-sm btn-outline-secondary" id="exportBookings"><i class="fa fa-file-export me-1"></i> Export</button>
+            <button class="btn btn-sm btn-outline-primary" onclick="openSection('bookings')">Manage Bookings</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <table id="bookingsTable" class="table table-striped" style="width:100%">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Client</th>
+                <th>Photographer</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-id="b001">
+                <td>b001</td>
+                <td>John Doe</td>
+                <td>Anna Smith</td>
+                <td>Wedding</td>
+                <td>2025-09-15</td>
+                <td>$350</td>
+                <td><span class="badge bg-success">Confirmed</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewBooking('b001')">View</button>
+                  <button class="btn btn-sm btn-outline-danger small-btn" onclick="openDisputeModal('b001')">Dispute</button>
+                </td>
+              </tr>
+              <tr data-id="b002">
+                <td>b002</td>
+                <td>Emily Clark</td>
+                <td>David Lee</td>
+                <td>Portrait</td>
+                <td>2025-09-16</td>
+                <td>$120</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewBooking('b002')">View</button>
+                </td>
+              </tr>
+              <tr data-id="b003">
+                <td>b003</td>
+                <td>Michael Chen</td>
+                <td>Maya Patel</td>
+                <td>Commercial</td>
+                <td>2025-09-20</td>
+                <td>$750</td>
+                <td><span class="badge bg-secondary">Cancelled</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewBooking('b003')">View</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Section: Users -->
+    <section id="section-users" class="d-none">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4>User Management</h4>
+        <div>
+          <select id="userFilter" class="form-select form-select-sm d-inline-block w-auto" onchange="filterUsers()">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <button class="btn btn-sm btn-primary ms-2" onclick="openSection('announce')">Message Users</button>
+        </div>
+      </div>
+
+      <div class="card table-card mb-3 shadow-sm">
+        <div class="card-body">
+          <table id="usersTable" class="table table-hover" style="width:100%">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Location</th>
+                <th>Bookings</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-id="u001">
+                <td>u001</td>
+                <td>John Doe</td>
+                <td>john@example.com</td>
+                <td>New York</td>
+                <td>4</td>
+                <td>2025-09-20</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewUser('u001')">View</button>
+                  <button class="btn btn-sm btn-outline-danger small-btn" onclick="toggleUserBlock('u001')">Block</button>
+                </td>
+              </tr>
+              <tr data-id="u002">
+                <td>u002</td>
+                <td>Emily Clark</td>
+                <td>emily@example.com</td>
+                <td>San Francisco</td>
+                <td>1</td>
+                <td>2025-09-18</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewUser('u002')">View</button>
+                </td>
+              </tr>
+              <tr data-id="u003">
+                <td>u003</td>
+                <td>Samuel Lee</td>
+                <td>samuel@example.com</td>
+                <td>Chicago</td>
+                <td>0</td>
+                <td>2025-08-12</td>
+                <td><span class="badge bg-danger">Blocked</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewUser('u003')">View</button>
+                  <button class="btn btn-sm btn-outline-success small-btn" onclick="toggleUserBlock('u003')">Unblock</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Photographers -->
+    <section id="section-photographers" class="d-none">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4>Photographer Management</h4>
+        <div>
+          <button class="btn btn-sm btn-outline-secondary" onclick="bulkVerify()">Bulk Verify</button>
+          <button class="btn btn-sm btn-primary ms-2" onclick="openSection('photographerApply')">New Applications</button>
+        </div>
+      </div>
+
+      <div class="card table-card mb-3 shadow-sm">
+        <div class="card-body">
+          <table id="photogsTable" class="table table-hover" style="width:100%">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Membership</th>
+                <th>Portfolio</th>
+                <th>Rating</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-id="p001">
+                <td>p001</td>
+                <td>Anna Smith</td>
+                <td>Pro</td>
+                <td><a href="#" onclick="viewPortfolio('p001')">View</a></td>
+                <td>4.8</td>
+                <td>2024-11-02</td>
+                <td><span class="badge bg-success">Verified</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewPhotographer('p001')">Profile</button>
+                  <button class="btn btn-sm btn-outline-danger small-btn" onclick="suspendPhotographer('p001')">Suspend</button>
+                </td>
+              </tr>
+              <tr data-id="p002">
+                <td>p002</td>
+                <td>David Lee</td>
+                <td>Free</td>
+                <td><a href="#" onclick="viewPortfolio('p002')">View</a></td>
+                <td>4.2</td>
+                <td>2025-01-15</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-success small-btn" onclick="verifyPhotographer('p002')">Verify</button>
+                  <button class="btn btn-sm btn-outline-danger small-btn" onclick="rejectPhotographer('p002')">Reject</button>
+                </td>
+              </tr>
+              <tr data-id="p003">
+                <td>p003</td>
+                <td>Maya Patel</td>
+                <td>Premium</td>
+                <td><a href="#" onclick="viewPortfolio('p003')">View</a></td>
+                <td>4.9</td>
+                <td>2024-08-03</td>
+                <td><span class="badge bg-success">Verified</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary small-btn" onclick="viewPhotographer('p003')">Profile</button>
+                  <button class="btn btn-sm btn-outline-danger small-btn" onclick="suspendPhotographer('p003')">Suspend</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Section: Bookings -->
+    <section id="section-bookings" class="d-none">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4>Booking & Job Management</h4>
+        <div>
+          <button class="btn btn-sm btn-outline-secondary" onclick="syncBookings()">Sync</button>
+          <button class="btn btn-sm btn-primary ms-2" onclick="openDisputeModal()">Manage Disputes</button>
+        </div>
+      </div>
+
+      <div class="card table-card mb-3 shadow-sm">
+        <div class="card-body">
+          <table id="allBookingsTable" class="table table-hover" style="width:100%">
+            <thead>
+              <tr>
+                <th>#</th><th>Client</th><th>Photographer</th><th>Date</th><th>Category</th><th>Amount</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- reuse sample rows from earlier; normally fetched from API -->
+              <tr><td>b001</td><td>John Doe</td><td>Anna Smith</td><td>2025-09-15</td><td>Wedding</td><td>$350</td><td><span class="badge bg-success">Confirmed</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="viewBooking('b001')">View</button></td></tr>
+              <tr><td>b002</td><td>Emily Clark</td><td>David Lee</td><td>2025-09-16</td><td>Portrait</td><td>$120</td><td><span class="badge bg-warning">Pending</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="viewBooking('b002')">View</button></td></tr>
+              <tr><td>b004</td><td>Olivia Brown</td><td>Maya Patel</td><td>2025-10-05</td><td>Events</td><td>$420</td><td><span class="badge bg-secondary">Requested</span></td><td><button class="btn btn-sm btn-outline-primary" onclick="viewBooking('b004')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Portfolio Moderation -->
+    <section id="section-portfolio" class="d-none">
+      <h4>Portfolio & Content Moderation</h4>
+      <div class="card table-card mt-3 shadow-sm">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <h6>Pending Portfolios</h6>
+              <div class="list-group">
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>David Lee</strong><div class="small text-muted">Wedding gallery (20 photos)</div>
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn btn-sm btn-success" onclick="approvePortfolio('p002')">Approve</button>
+                    <button class="btn btn-sm btn-danger" onclick="rejectPortfolio('p002')">Reject</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="viewPortfolio('p002')">Preview</button>
+                  </div>
+                </div>
+
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>Leo Watson</strong><div class="small text-muted">Street photos (12 photos)</div>
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn btn-sm btn-success" onclick="approvePortfolio('p010')">Approve</button>
+                    <button class="btn btn-sm btn-danger" onclick="rejectPortfolio('p010')">Reject</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="viewPortfolio('p010')">Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <h6>Flagged Content</h6>
+              <div class="list-group">
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>Photo #834</strong><div class="small text-muted">Reported as inappropriate</div>
+                  </div>
+                  <div>
+                    <button class="btn btn-sm btn-danger" onclick="removeContent('c834')">Remove</button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="reviewContent('c834')">Review</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> 
+    </section>
+
+    <!-- Section: Payments -->
+    <section id="section-payments" class="d-none">
+      <h4>Payments & Subscriptions</h4>
+      <div class="card table-card mt-3 shadow-sm">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <h6>Plans</h6>
+              <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Free <span class="text-muted">— Basic listing</span>
+                  <span>$0</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Pro <span class="text-muted">— Featured, extra portfolio</span>
+                  <span>$14.99 / mo</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Premium <span class="text-muted">— Priority leads</span>
+                  <span>$39.99 / mo</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h6>Recent Transactions</h6>
+              <table class="table table-sm">
+                <thead><tr><th>#</th><th>User</th><th>Amount</th><th>Date</th></tr></thead>
+                <tbody>
+                  <tr><td>t1001</td><td>Anna Smith</td><td>$14.99</td><td>2025-09-04</td></tr>
+                  <tr><td>t1002</td><td>David Lee</td><td>$0.00</td><td>2025-09-03</td></tr>
+                  <tr><td>t1003</td><td>Maya Patel</td><td>$39.99</td><td>2025-08-25</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Analytics -->
+    <section id="section-analytics" class="d-none">
+      <h4>Analytics & Reports</h4>
+      <div class="mt-3">Download monthly or yearly reports. (Integration with Chart.js displays above.)</div>
+    </section>
+
+    <!-- Section: Messaging -->
+    <section id="section-messages" class="d-none">
+      <h4>Messaging & Support</h4>
+      <div class="card mt-3 shadow-sm">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              <h6>Support Tickets</h6>
+              <div class="list-group">
+                <a class="list-group-item list-group-item-action" href="#" onclick="openTicket('t001')">t001 • Booking issue</a>
+                <a class="list-group-item list-group-item-action" href="#" onclick="openTicket('t002')">t002 • Payment query</a>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <h6>Compose</h6>
+              <form id="messageForm" onsubmit="sendMessage(); return false;">
+                <div class="mb-2">
+                  <input class="form-control form-control-sm" id="messageSubject" placeholder="Subject">
+                </div>
+                <div class="mb-2">
+                  <textarea class="form-control form-control-sm" id="messageBody" rows="4" placeholder="Write your message..."></textarea>
+                </div>
+                <div>
+                  <button class="btn btn-primary btn-sm">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Reviews -->
+    <section id="section-reviews" class="d-none">
+      <h4>Reviews & Ratings</h4>
+      <div class="card mt-3 shadow-sm">
+        <div class="card-body">
+          <table id="reviewsTable" class="table table-sm" style="width:100%">
+            <thead><tr><th>#</th><th>Photographer</th><th>Client</th><th>Rating</th><th>Comment</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>r101</td><td>Maya Patel</td><td>Olivia</td><td>5.0</td><td>Excellent work!</td><td><button class="btn btn-sm btn-outline-danger" onclick="removeReview('r101')">Remove</button></td></tr>
+              <tr><td>r102</td><td>David Lee</td><td>Emily</td><td>3.0</td><td>Late delivery.</td><td><button class="btn btn-sm btn-outline-danger" onclick="removeReview('r102')">Remove</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Security -->
+    <section id="section-security" class="d-none">
+      <h4>Security & Access Control</h4>
+      <div class="card mt-3 shadow-sm">
+        <div class="card-body">
+          <h6>Roles</h6>
+          <div class="mb-3">
+            <button class="btn btn-outline-secondary btn-sm">Super Admin</button>
+            <button class="btn btn-outline-secondary btn-sm">Sub Admin</button>
+            <button class="btn btn-outline-secondary btn-sm">Support</button>
+          </div>
+
+          <h6>Suspicious Logins</h6>
+          <table class="table table-sm">
+            <thead><tr><th>#</th><th>User</th><th>IP</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>l001</td><td>john@example.com</td><td>198.51.100.23</td><td>2025-09-20</td><td><button class="btn btn-sm btn-outline-danger">Block IP</button></td></tr>
+            </tbody>
+          </table>
+
+          <div class="mt-3">
+            <button class="btn btn-danger" onclick="backupData()">Backup Data</button>
+            <button class="btn btn-outline-secondary ms-2" onclick="restoreData()">Restore</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Modals -->
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Booking Details <span id="bookingModalId" class="text-muted small"></span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="bookingDetails">Loading...</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" onclick="cancelBooking()">Cancel Booking</button>
+          <button class="btn btn-success" onclick="markCompleted()">Mark Completed</button>
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photographer Modal -->
+  <div class="modal fade" id="photogModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Photographer Profile <span id="photogModalId" class="text-muted small"></span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="photogDetails">Loading...</div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-danger" onclick="suspendPhotographerModal()">Suspend</button>
+          <button class="btn btn-outline-success" onclick="verifyPhotographerModal()">Verify</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title" id="confirmTitle">Confirm</h6></div>
+        <div class="modal-body" id="confirmBody">Are you sure?</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="confirmActionBtn">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announce Modal -->
+  <div class="modal fade" id="announceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6>Send Announcement</h6></div>
+        <div class="modal-body">
+          <form id="announceForm" onsubmit="sendAnnouncement(); return false;">
+            <div class="mb-2"><input class="form-control form-control-sm" id="announceTitle" placeholder="Title" required></div>
+            <div class="mb-2"><textarea class="form-control form-control-sm" id="announceBody" rows="4" placeholder="Message" required></textarea></div>
+            <div class="form-text small text-muted">Choose recipients after sending or use API for filtering.</div>
+            <div class="mt-3 text-end">
+              <button class="btn btn-primary btn-sm">Send</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dispute Modal -->
+  <div class="modal fade" id="disputeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6>Report / Dispute</h6></div>
+        <div class="modal-body">
+          <form id="disputeForm" onsubmit="submitDispute(); return false;">
+            <input type="hidden" id="disputeBookingId" />
+            <div class="mb-2"><select id="disputeReason" class="form-select form-select-sm"><option>Client no-show</option><option>Quality issue</option><option>Payment problem</option><option>Other</option></select></div>
+            <div class="mb-2"><textarea id="disputeNote" class="form-control form-control-sm" rows="4" placeholder="Details"></textarea></div>
+            <div class="text-end">
+              <button class="btn btn-danger btn-sm">Open Dispute</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="appToast" class="toast align-items-center text-bg-primary border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Action completed</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- DataTables -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <script>
+    // Init DataTables
+    $(document).ready(function() {
+      $('#bookingsTable').DataTable({ responsive:true, lengthChange:false, pageLength:5 });
+      $('#allBookingsTable').DataTable({ responsive:true, lengthChange:false, pageLength:5 });
+      $('#usersTable').DataTable({ responsive:true, lengthChange:false, pageLength:5 });
+      $('#photogsTable').DataTable({ responsive:true, lengthChange:false, pageLength:5 });
+      $('#reviewsTable').DataTable({ responsive:true, lengthChange:false, pageLength:5 });
+
+      // Global search binds to DataTables search
+      $('#globalSearch').on('keyup', function() {
+        $.fn.dataTable.tables({visible: true, api: true}).search(this.value).draw();
+      });
+    });
+
+    // Sidebar toggle for mobile
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+      sidebar.classList.toggle('show');
+    });
+
+    // Section navigation
+    function openSection(key) {
+      // hide all sections
+      document.querySelectorAll('main section').forEach(s => s.classList.add('d-none'));
+      // map keys to IDs
+      const map = {
+        dashboard: 'section-dashboard',
+        'admin-profile': 'section-dashboard', // placeholder
+        users: 'section-users',
+        photographers: 'section-photographers',
+        bookings: 'section-bookings',
+        portfolio: 'section-portfolio',
+        payments: 'section-payments',
+        analytics: 'section-analytics',
+        messages: 'section-messages',
+        reviews: 'section-reviews',
+        security: 'section-security',
+        announce: 'section-messages',
+        photographerApply: 'section-photographers'
+      };
+      const id = map[key] || key;
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('d-none');
+        // Scroll to top of main
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Sidebar links clicking
+    document.querySelectorAll('.sidebar .nav-link').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar .nav-link').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const target = a.getAttribute('data-target');
+        openSection(target);
+        if(window.innerWidth < 992) sidebar.classList.remove('show');
+      });
+    });
+
+    // Chart.js - Revenue chart
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    const revenueChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],
+        datasets: [
+          { label: 'Revenue', data: [800,900,1000,1200,1100,1300,1400,1500,1600,1700,1800,1900], backgroundColor: '#06b6d4' },
+          { label: 'Bookings', data: [20,25,30,32,28,35,38,40,44,46,50,54], backgroundColor: '#4f46e5' }
+        ]
+      },
+      options: {
+        interaction: { mode: 'index', intersect: false },
+        responsive: true,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    // Chart.js - Categories donut
+    const ctx2 = document.getElementById('categoryDonut').getContext('2d');
+    const categoryDonut = new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Wedding','Portrait','Events','Commercial','Other'],
+        datasets: [{
+          data: [42,22,18,11,7],
+          backgroundColor: ['#FB923C','#F59E0B','#10B981','#60A5FA','#A78BFA']
+        }]
+      },
+      options: {
+        plugins: { legend: { position: 'bottom' } },
+        responsive: true
+      }
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById('appToast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+    function showToast(msg, type='primary') {
+      toastEl.className = 'toast align-items-center text-bg-' + type + ' border-0';
+      document.getElementById('toastBody').innerText = msg;
+      toast.show();
+    }
+
+    // Simple action functions (simulate)
+    function viewBooking(id) {
+      document.getElementById('bookingModalId').innerText = id;
+      const el = document.getElementById('bookingDetails');
+      // fetch booking details from server; here simulate
+      el.innerHTML = `<p><strong>Booking:</strong> ${id}</p>
+        <p><strong>Client:</strong> John Doe</p>
+        <p><strong>Photographer:</strong> Anna Smith</p>
+        <p><strong>Date:</strong> 2025-09-15</p>
+        <p><strong>Amount:</strong> $350</p>
+        <p><strong>Status:</strong> Confirmed</p>`;
+      new bootstrap.Modal(document.getElementById('bookingModal')).show();
+    }
+
+    function cancelBooking() {
+      // simulate cancel
+      showToast('Booking cancelled', 'warning');
+      bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+      // update table row status visually
+      const rows = document.querySelectorAll('#bookingsTable tbody tr');
+      rows.forEach(r => {
+        if (r.dataset.id === document.getElementById('bookingModalId').innerText) {
+          r.querySelector('td:nth-child(7)').innerHTML = '<span class="badge bg-secondary">Cancelled</span>';
+        }
+      });
+    }
+
+    function markCompleted() {
+      showToast('Booking marked completed', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('bookingModal')).hide();
+    }
+
+    function openDisputeModal(bookingId) {
+      if (bookingId) document.getElementById('disputeBookingId').value = bookingId;
+      new bootstrap.Modal(document.getElementById('disputeModal')).show();
+    }
+    function submitDispute() {
+      const id = document.getElementById('disputeBookingId').value;
+      showToast('Dispute opened for ' + (id || 'booking'), 'danger');
+      bootstrap.Modal.getInstance(document.getElementById('disputeModal')).hide();
+    }
+
+    function viewUser(id) {
+      const row = document.querySelector(`#usersTable tbody tr[data-id="${id}"]`);
+      const name = row ? row.children[1].innerText : id;
+      const modal = new bootstrap.Modal(document.getElementById('photogModal'));
+      document.getElementById('photogModalId').innerText = id;
+      document.getElementById('photogDetails').innerHTML = `<p><strong>User:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${row ? row.children[2].innerText : '—'}</p>
+        <p><strong>Bookings:</strong> ${row ? row.children[4].innerText : '0'}</p>`;
+      modal.show();
+    }
+    function toggleUserBlock(id) {
+      const row = document.querySelector(`#usersTable tbody tr[data-id="${id}"]`);
+      if (!row) { showToast('User not found', 'danger'); return; }
+      const badge = row.children[6].querySelector('.badge');
+      if (badge.innerText.toLowerCase().includes('blocked')) {
+        badge.className = 'badge bg-success'; badge.innerText = 'Active';
+        showToast('User unblocked', 'success');
+      } else {
+        badge.className = 'badge bg-danger'; badge.innerText = 'Blocked';
+        showToast('User blocked', 'warning');
+      }
+    }
+
+    // Photographers actions
+    function verifyPhotographer(id) {
+      const row = document.querySelector(`#photogsTable tbody tr[data-id="${id}"]`);
+      if (!row) return showToast('Photographer not found', 'danger');
+      row.children[6].innerHTML = '<span class="badge bg-success">Verified</span>';
+      showToast('Photographer verified', 'success');
+    }
+    function rejectPhotographer(id) {
+      const row = document.querySelector(`#photogsTable tbody tr[data-id="${id}"]`);
+      if (!row) return showToast('Photographer not found', 'danger');
+      row.remove();
+      showToast('Application rejected', 'danger');
+    }
+    function suspendPhotographer(id) {
+      const row = document.querySelector(`#photogsTable tbody tr[data-id="${id}"]`);
+      if (!row) return showToast('Photographer not found', 'danger');
+      row.children[6].innerHTML = '<span class="badge bg-danger">Suspended</span>';
+      showToast('Photographer suspended', 'warning');
+    }
+    function viewPhotographer(id) {
+      document.getElementById('photogModalId').innerText = id;
+      document.getElementById('photogDetails').innerHTML = `<p><strong>Photographer:</strong> ${id}</p>
+        <p><strong>Portfolio:</strong> 32 photos</p>
+        <p><strong>Rating:</strong> 4.7</p>
+        <p><strong>Status:</strong> Verified</p>`;
+      new bootstrap.Modal(document.getElementById('photogModal')).show();
+    }
+    function viewPortfolio(id) {
+      // dummy preview
+      showToast('Opening portfolio preview for ' + id, 'primary');
+    }
+    function approvePortfolio(id) { showToast('Portfolio approved ' + id, 'success'); }
+    function rejectPortfolio(id) { showToast('Portfolio rejected ' + id, 'danger'); }
+    function removeContent(id) { showToast('Content removed ' + id, 'danger'); }
+    function reviewContent(id) { showToast('Open review panel ' + id, 'primary'); }
+
+    // Messaging & announcements
+    function sendAnnouncement() {
+      const t = document.getElementById('announceTitle').value;
+      const b = document.getElementById('announceBody').value;
+      if(!t || !b) { showToast('Please add title and message', 'danger'); return; }
+      showToast('Announcement sent', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('announceModal')).hide();
+      // clear
+      document.getElementById('announceForm').reset();
+    }
+    function sendMessage() {
+      showToast('Message sent', 'success');
+      document.getElementById('messageForm').reset();
+    }
+
+    // Reviews
+    function removeReview(id) {
+      // remove row in reviews table
+      const row = document.querySelector(`#reviewsTable tbody tr td:first-child:contains("${id}")`);
+      // fallback remove by iterating
+      $('#reviewsTable tbody tr').each(function() {
+        if ($(this).find('td:first').text() === id) $(this).remove();
+      });
+      showToast('Review removed', 'warning');
+    }
+
+    // Misc admin actions
+    function backupData() { showToast('Backup started', 'primary'); }
+    function restoreData() { showToast('Restore initiated', 'warning'); }
+    function bulkVerify() { showToast('Bulk verify requested', 'success'); }
+    function syncBookings() { showToast('Bookings synced', 'success'); }
+
+    // Placeholder: export bookings
+    document.getElementById('exportBookings').addEventListener('click', function(){
+      showToast('Exporting bookings (CSV)', 'primary');
+    });
+
+    // small helpers
+    function openTicket(id) {
+      showToast('Opening ticket ' + id, 'primary');
+    }
+    function openDisputeModal() {
+      new bootstrap.Modal(document.getElementById('disputeModal')).show();
+    }
+
+    // Example filter for users (client side)
+    function filterUsers() {
+      const v = document.getElementById('userFilter').value;
+      const table = $('#usersTable').DataTable();
+      if (v === 'all') table.search('').draw();
+      else if (v === 'active') table.column(6).search('Active').draw();
+      else if (v === 'blocked') table.column(6).search('Blocked').draw();
+    }
+
+    // Marking confirm modal action (generic)
+    document.getElementById('confirmActionBtn').addEventListener('click', function(){
+      showToast('Confirmed', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+    });
+
+    // Initialize last updated date
+    document.getElementById('lastUpdated').innerText = new Date().toISOString().slice(0,10);
+
+    // Safe polyfill for jQuery contains selector removal used earlier
+    // (the removeReview function uses a jQuery loop fallback)
+  </script>
+</body>
+</html>

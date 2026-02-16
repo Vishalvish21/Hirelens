@@ -1,0 +1,42 @@
+"""
+URL configuration for Hirelens project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('adminindex',views.adminindex,name='adminindex'),
+    path('add_profile',views.add_profile,name='add_profile'),
+    path('save_profile',views.save_profile,name='save_profile'),
+    path('profile_table',views.profile_table,name='profile_table'),
+    path('edit_profile/<int:id>',views.edit_profile,name='edit_profile'),
+    path('update_profile/<int:id>',views.update_profile,name='update_profile'),
+    path('delete_profile/<int:id>',views.delete_profile,name='delete_profile'),
+    path('user_list',views.user_list,name='user_list'),
+    path('delete_user/<int:id>',views.delete_user,name='delete_user'),
+    path('photographerslist',views.photographerslist,name='photographerslist'),
+    path('promotion_gallery', views.promotion_gallery, name='promotion_gallery'),
+    path('save_gallery_image', views.save_gallery_image, name='save_gallery_image'),
+    path('delete_gallery_image/<int:id>', views.delete_gallery_image, name='delete_gallery_image'),
+    path('admin_all-bookings', views.admin_all_bookings, name='admin_all_bookings'),
+    path('delete-photographer/<int:id>/', views.delete_photographer, name='delete_photographer'),
+    # path('admin_feed', views.admin_feed, name='admin_feed'),
+    # path('admin_captures',views.admin_captures,name='admin_captures'),
+]
+
+    

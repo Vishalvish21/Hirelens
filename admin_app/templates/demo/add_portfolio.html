@@ -1,0 +1,165 @@
+<!-- {% extends 'admin_dash.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Portfolio - HireLens</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/add_portfolio.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <div>
+                <h1><i class="fas fa-camera-retro"></i> Add Portfolio Item</h1>
+                <p>Showcase your best work to attract more clients</p>
+            </div>
+        </div>
+
+        <div class="form-body">
+            <form id="portfolio-form" action="#" method="POST" enctype="multipart/form-data">
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> Basic Information</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Title *</label>
+                            <input type="text" id="title" name="title" class="form-control" placeholder="e.g., Sunset Wedding Photography" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category" class="form-label">Category *</label>
+                            <select id="category" name="category" class="form-select" required>
+                                <option value="">Select a category</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="portrait">Portrait</option>
+                                <option value="landscape">Landscape</option>
+                                <option value="event">Event</option>
+                                <option value="product">Product</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="sports">Sports</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" name="description" class="form-control" placeholder="Describe this portfolio item, including the story behind it, techniques used, etc."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-image"></i> Upload Images</h2>
+                    
+                    <div class="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Click to select your images</h3>
+                        <p>JPEG, PNG, or HEIC files (max 10MB each)</p>
+                        <input type="file" id="file-input" name="images[]" multiple accept="image/*" class="file-input">
+                    </div>
+                    
+                    <div class="image-preview" id="image-preview">
+                        <div class="preview-item">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMjAwIDE1MCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNlMWUxZTEiPjwvcmVjdD48Y2lyY2xlIGN4PSIxMDAiIGN5PSI3NSIgcj0iMzAiIGZpbGw9IiMzNDk4ZGIiPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc1IiByPSIxNSIgZmlsbD0iI2ZmZmZmZiI+PC9jaXJjbGU+PC9zdmc+" alt="Sample Image">
+                            <div class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </div>
+                        </div>
+                        <div class="preview-item">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMjAwIDE1MCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNlMWUxZTEiPjwvcmVjdD48cmVjdCB4PSI1MCIgeT0iMzUiIHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNlNzRjM2MiPjwvcmVjdD48cmVjdCB4PSI2NSIgeT0iNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZmZmZiI+PC9yZWN0Pjwvc3ZnPg==" alt="Sample Image">
+                            <div class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-tags"></i> Tags & Keywords</h2>
+                    
+                    <div class="form-group">
+                        <label for="tags" class="form-label">Add tags (separated by commas)</label>
+                        <input type="text" id="tags" name="tags" class="form-control" placeholder="e.g., wedding, outdoor, portrait, natural light">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Popular tags:</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-outdoor" name="popular-tags[]" value="outdoor">
+                                <label for="tag-outdoor">Outdoor</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-studio" name="popular-tags[]" value="studio">
+                                <label for="tag-studio">Studio</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-blackwhite" name="popular-tags[]" value="blackwhite">
+                                <label for="tag-blackwhite">Black & White</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-portrait" name="popular-tags[]" value="portrait">
+                                <label for="tag-portrait">Portrait</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-natural" name="popular-tags[]" value="natural">
+                                <label for="tag-natural">Natural Light</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tag-candid" name="popular-tags[]" value="candid">
+                                <label for="tag-candid">Candid</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fas fa-cog"></i> Additional Settings</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visibility" class="form-label">Visibility</label>
+                            <select id="visibility" name="visibility" class="form-select">
+                                <option value="public">Public (Visible to everyone)</option>
+                                <option value="private">Private (Only visible to you)</option>
+                                <option value="unlisted">Unlisted (Visible with direct link)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="featured" class="form-label">Featured Image</label>
+                            <select id="featured" name="featured" class="form-select">
+                                <option value="no">Not featured</option>
+                                <option value="yes">Feature this work</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="allow-download" name="allow-download" checked>
+                            <label for="allow-download">Allow clients to download watermarked versions</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="form-footer">
+            <button type="button" class="btn btn-outline">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button type="submit" form="portfolio-form" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add to Portfolio
+            </button>
+        </div>
+    </div>
+    <script src="{% static 'js/add_portfolio.js'%}"></script>
+    {% endblock %}
+</body>
+</html> -->

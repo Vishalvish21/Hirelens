@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireLens - Photographer Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+              <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/><path d='M20 7h-1.05l-1.2-1.6a1 1 0 0 0-.8-.4H7.05a1 1 0 0 0-.8.4L5.05 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>">
+    <style>
+        :root {
+            --primary-dark: #0A1931;
+            --primary-light: #185ADB;
+            --accent-gold: #FFC947;
+            --neutral-light: #F8F9FA;
+            --neutral-dark: #212529;
+            --accent-sage: #8A9A5B;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--neutral-dark);
+            background-color: #f5f7f9;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--primary-dark);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 0;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-brand h3 {
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 0;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.8rem 1.5rem;
+            margin: 0.2rem 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(255, 201, 71, 0.2);
+            color: var(--accent-gold);
+        }
+
+        .nav-link i {
+            width: 24px;
+            margin-right: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar {
+            position: relative;
+            max-width: 300px;
+        }
+
+        .search-bar input {
+            border-radius: 50px;
+            padding-left: 40px;
+            background-color: var(--light-gray);
+            border: none;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            color: #6c757d;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid var(--accent-gold);
+        }
+
+        /* Cards */
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bg-primary-light {
+            background-color: rgba(24, 90, 219, 0.1);
+            color: var(--primary-light);
+        }
+
+        .bg-accent-gold {
+            background-color: rgba(255, 201, 71, 0.1);
+            color: var(--accent-gold);
+        }
+
+        .bg-accent-sage {
+            background-color: rgba(138, 154, 91, 0.1);
+            color: var(--accent-sage);
+        }
+
+        /* Works Gallery */
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 49, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Messages */
+        .message-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .message-card:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .message-card.unread {
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .btn-accent:hover {
+            background-color: #e6b43c;
+            border-color: #e6b43c;
+            color: var(--primary-dark);
+        }
+
+        /* Toggle button for mobile */
+        .sidebar-toggle {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1002;
+            display: none;
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Section titles */
+        .section-title {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin-top: 10px;
+        }
+
+        /* Bookings table */
+        .booking-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-table th {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .status-badge {
+            padding: 0.35em 0.65em;
+            border-radius: 50px;
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        .badge-completed {
+            background-color: rgba(108, 117, 125, 0.2);
+            color: #6c757d;
+        }
+
+        .badge-confirmed {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+
+        .badge-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .badge-cancelled {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1199.98px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            .main-content {
+                margin-left: 220px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                width: 80px;
+                text-align: center;
+            }
+
+            .sidebar-brand h3 {
+                font-size: 1.2rem;
+            }
+
+            .nav-link span {
+                display: none;
+            }
+
+            .nav-link i {
+                margin-right: 0;
+                font-size: 1.2rem;
+            }
+
+            .main-content {
+                margin-left: 80px;
+                padding: 15px;
+            }
+
+            .stats-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+            }
+
+            .sidebar.active {
+                width: 250px;
+                z-index: 1001;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            .user-profile {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .gallery-item img {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .main-content {
+                padding: 10px;
+            }
+
+            .stats-card {
+                padding: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .gallery-item img {
+                height: 140px;
+            }
+
+            .user-img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Toggle Button (Mobile Only) -->
+    <button class="btn btn-primary sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <h3>HireLens</h3>
+        </div>
+        <div class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'view_dash' %}">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    {% if photographer %}
+                    <a class="nav-link" href="{% url 'photographer_profile' photographer.id %}">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    {% else %}
+                    <a class="nav-link disabled">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    {% endif %}
+
+                </li>
+                <!-- Add this to your sidebar navigation -->
+                <li class="nav-item">
+                    {% if request.session.user_type == 'photographer' and request.session.userid == photographer.id %}
+                    <a href="{% url 'photographer_create_post' %}" class="nav-link">
+                        <i class="fas fa-camera-retro"></i> <!-- Changed icon -->
+                        <span>Add Capture to feed </span> <!-- Label stays as Create Post -->
+                    </a>
+                    {% endif %}
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'view_gallery' %}">
+                        <i class="fas fa-images"></i>
+                        <span>My Gallery</span>
+                    </a>
+                </li>
+                <li><a class="nav-link" href="{% url 'addimg' %}">
+                        <i class="fas fa-images"></i>
+                        <span>Add Image to gallery</span>
+                    </a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'booking_list' %}">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span> My Bookings</span>
+                    </a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                    </a>
+                </li> -->
+                {% if photographer %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'edit_photographer' photographer.id %}">
+                        <i class="fas fa-users"></i>
+                        <span>Edit Profile</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li> -->
+                <li class="nav-item mt-4">
+                    <a class="nav-link" href="{% url 'user_logout' %}">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        {% block content %}
+        <!-- Header -->
+        <div class="dashboard-header d-flex flex-wrap align-items-center">
+            <!-- <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" class="form-control" placeholder="Search...">
+            </div> -->
+            <div class="user-profile ms-md-auto">
+                <!-- Replace the notifications button -->
+                <div class="notifications me-3">
+                    <button class="btn btn-light position-relative" onclick="viewNotifications()">
+                        <i class="fas fa-bell"></i>
+                        {% if unread_bookings_count > 0 %}
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ unread_bookings_count }}
+                        </span>
+                        {% endif %}
+                    </button>
+                </div>
+                <div class="d-flex align-items-center">
+                    {% if photographer and photographer.photographerimage %}
+                    <img src="{{ photographer.photographerimage.url }}" alt="{{ photographer.fullname }}"
+                        class="user-img">
+                    {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/9203/9203764.png" alt="Default" class="user-img">
+                    {% endif %}
+
+                    <div class="d-none d-md-block">
+                        <h6 class="mb-0">{{ username }}</h6>
+                        <small class="text-muted">{{ userbrand }}</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+                <div class="stats-card">
+                    <div class="stats-icon bg-primary-light">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>{{ total_bookings }}</h4>
+                    <p class="text-muted">Total Bookings</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+                <div class="stats-card">
+                    <div class="stats-icon bg-accent-gold">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h4>{{ gallery_count }}</h4> <!-- You'll need to pass this from view -->
+                    <p class="text-muted">Total Captures</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+                <div class="stats-card">
+                    <div class="stats-icon bg-accent-sage">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>{{ unread_bookings_count }}</h4>
+                    <p class="text-muted">New Bookings</p>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+                <div class="stats-card">
+                    <div class="stats-icon bg-primary-light">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>{{ average_rating }}</h4> <!-- You'll need to implement ratings -->
+                    <p class="text-muted">Average Rating</p>
+                </div>
+            </div>
+        </div>
+        <!-- Followers Count Card - Added to the stats row -->
+            <!-- <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+                <div class="stats-card">
+                    <div class="stats-icon bg-accent-purple">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h4>{{ total_followers }}</h4>
+                    <p class="text-muted">Followers</p>
+                    <a href="{% url 'followed_photographers' %}" class="text-decoration-none small">View All</a>
+                </div>
+            </div> -->
+
+
+        <!-- Recent Works & Messages -->
+        <div class="row">
+            {% for post in recent_posts %}
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="gallery-item">
+                    <img src="{{ post.image.url }}" alt="Post by {{ post.photographer.user.username }}">
+                    <div class="gallery-overlay">
+                        <div class="text-center mb-2">
+                            <button class="btn btn-light btn-sm me-2">
+                                <i class="fas fa-heart"></i> {{ post.total_likes }}
+                            </button>
+                            <button class="btn btn-light btn-sm">
+                                <i class="fas fa-comment"></i> {{ post.total_comments }}
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-white">{{ post.caption|truncatechars:50 }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No posts available yet.</p>
+            {% endfor %}
+        </div>
+
+
+        <!-- Upcoming Bookings -->
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="section-title">Upcoming Bookings</h4>
+                    <a href="{% url 'booking_list' %}" class="btn btn-sm btn-primary">View All Bookings</a>
+                </div>
+
+                {% if upcoming_bookings %}
+                <div class="booking-table">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Date & Time</th>
+                                    <th>Type</th>
+                                    <th>Location</th>
+                                    <th>Package</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in upcoming_bookings %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ booking.full_name }}</strong>
+                                        {% if not booking.is_read %}
+                                        <span class="badge bg-danger ms-1">New</span>
+                                        {% endif %}
+                                        <br>
+                                        <small class="text-muted">{{ booking.email }}</small>
+                                    </td>
+                                    <td>
+                                        {{ booking.date }}<br>
+                                        {% if booking.time %}
+                                        <small class="text-muted">{{ booking.time }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ booking.event_type }}</td>
+                                    <td>{{ booking.location }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ booking.package }}</span>
+                                        {% if booking.hours %}
+                                        <br><small class="text-muted">{{ booking.hours }} hrs</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if booking.status == 'confirmed' %}
+                                        <span class="status-badge badge-confirmed">Confirmed</span>
+                                        {% elif booking.status == 'pending' %}
+                                        <span class="status-badge badge-pending">Pending</span>
+                                        {% elif booking.status == 'completed' %}
+                                        <span class="status-badge badge-completed">Completed</span>
+                                        {% else %}
+                                        <span class="status-badge badge-cancelled">Cancelled</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                                data-bs-target="#bookingModal{{ booking.id }}">
+                                                Details
+                                            </button>
+                                            {% if not booking.is_read %}
+                                            <a href="{% url 'mark_booking_read' booking.id %}"
+                                                class="btn btn-sm btn-outline-success" title="Mark as read">
+                                                <i class="fas fa-check"></i>
+                                            </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Booking Details Modal -->
+                                <div class="modal fade" id="bookingModal{{ booking.id }}" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Booking Details</h5>
+                                                <button type="button" class="btn-close"
+                                                    data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Client Information</h6>
+                                                        <p><strong>Name:</strong> {{ booking.full_name }}</p>
+                                                        <p><strong>Email:</strong> {{ booking.email }}</p>
+                                                        <p><strong>Phone:</strong> {{ booking.phone }}</p>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Event Details</h6>
+                                                        <p><strong>Type:</strong> {{ booking.event_type }}</p>
+                                                        <p><strong>Date:</strong> {{ booking.date }}</p>
+                                                        {% if booking.time %}
+                                                        <p><strong>Time:</strong> {{ booking.time }}</p>
+                                                        {% endif %}
+                                                        <p><strong>Location:</strong> {{ booking.location }}</p>
+                                                        {% if booking.hours %}
+                                                        <p><strong>Hours:</strong> {{ booking.hours }}</p>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <div class="row mt-3">
+                                                    <div class="col-12">
+                                                        <h6>Package & Preferences</h6>
+                                                        <p><strong>Package:</strong> {{ booking.package }}</p>
+                                                        {% if booking.budget %}
+                                                        <p><strong>Budget:</strong> ₹{{ booking.budget }}</p>
+                                                        {% endif %}
+                                                        {% if booking.preferences %}
+                                                        <p><strong>Preferences:</strong> {{ booking.preferences }}</p>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                {% if booking.message %}
+                                                <div class="row mt-3">
+                                                    <div class="col-12">
+                                                        <h6>Client Message</h6>
+                                                        <p class="bg-light p-3 rounded">{{ booking.message }}</p>
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No Upcoming Bookings</h5>
+                    <p class="text-muted">You don't have any upcoming bookings yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle sidebar on mobile
+        document.querySelector('.sidebar-toggle').addEventListener('click', function () {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function (event) {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleBtn = document.querySelector('.sidebar-toggle');
+
+            if (window.innerWidth < 768 &&
+                !sidebar.contains(event.target) &&
+                !toggleBtn.contains(event.target) &&
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

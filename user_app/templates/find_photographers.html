@@ -1,0 +1,800 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireLens — DSLR Photographers Network</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Share+Tech+Mono&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --dslr-black: #0c0c0c;
+      --dslr-body: #1e1e1e;
+      --dslr-grip: #151515;
+      --dslr-accent: #f8b500;
+      --dslr-lens: #2d2d2d;
+      --dslr-text: #f0f0f0;
+      --dslr-metal: #404040;
+      --dslr-red: #ff3b30;
+      --dslr-screen: #0a0a0a;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dslr-text);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* DSLR Viewfinder Header */
+    .dslr-header {
+      background: var(--dslr-body);
+      padding: 3.5rem 1rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 4px solid var(--dslr-accent);
+      margin-bottom: 4rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .dslr-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(248, 181, 0, 0.1) 0%, transparent 70%);
+    }
+
+    .camera-top-panel {
+      display: inline-block;
+      background: var(--dslr-black);
+      padding: 15px 40px;
+      border-radius: 10px;
+      border: 2px solid var(--dslr-metal);
+      position: relative;
+      margin-bottom: 1.5rem;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .camera-top-panel::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 5px;
+      background: var(--dslr-metal);
+      border-radius: 2px;
+    }
+
+    .dslr-header h1 {
+      font-family: 'Exo 2', sans-serif;
+      color: var(--dslr-text);
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .dslr-header h1 a {
+      color: var(--dslr-text);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .dslr-header h1 a:hover {
+      color: var(--dslr-accent);
+    }
+
+    .brand-stripe {
+      display: inline-block;
+      background: linear-gradient(90deg, transparent, var(--dslr-accent), transparent);
+      height: 2px;
+      width: 200px;
+      margin: 15px auto;
+      position: relative;
+    }
+
+    .brand-stripe::before {
+      content: '●';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--dslr-accent);
+      font-size: 8px;
+    }
+
+    .camera-specs {
+      font-family: 'Share Tech Mono', monospace;
+      color: #aaa;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 15px;
+    }
+
+    /* DSLR Camera Grid */
+    .dslr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 3rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .dslr-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 2rem;
+      }
+    }
+
+    /* DSLR Camera Body */
+    .dslr-card {
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      border-radius: 20px;
+      position: relative;
+      padding-top: 20px;
+      box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid #333;
+      overflow: hidden;
+    }
+
+    .dslr-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(248, 181, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border-color: var(--dslr-accent);
+    }
+
+    /* Camera Top Section */
+    .camera-top-section {
+      position: relative;
+      padding: 0 20px;
+      margin-bottom: 20px;
+    }
+
+    .hot-shoe {
+      width: 40px;
+      height: 10px;
+      background: var(--dslr-metal);
+      border-radius: 3px 3px 0 0;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-bottom: 2px solid #555;
+    }
+
+    .mode-dial {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(145deg, #333, #222);
+      border: 2px solid #555;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--dslr-accent);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .mode-dial::after {
+      content: 'P';
+      position: absolute;
+      top: -15px;
+      color: var(--dslr-accent);
+      font-size: 0.6rem;
+    }
+
+    /* DSLR Lens Assembly */
+    .dslr-lens-assembly {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 30px;
+    }
+
+    .lens-mount {
+      width: 160px;
+      height: 160px;
+      background: var(--dslr-lens);
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border: 10px solid var(--dslr-black);
+      box-shadow: 
+        inset 0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lens-barrel {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #444;
+    }
+
+    .photographer-lens-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+      filter: contrast(1.1) brightness(1.05);
+    }
+
+    .dslr-card:hover .photographer-lens-image {
+      transform: scale(1.15);
+    }
+
+    .lens-ring {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 15px solid transparent;
+      border-top-color: rgba(248, 181, 0, 0.3);
+      border-radius: 50%;
+      animation: rotateRing 20s linear infinite;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .lens-spec {
+      position: absolute;
+      bottom: -25px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--dslr-accent);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    /* Camera Body Main Section */
+    .camera-body-main {
+      background: linear-gradient(145deg, #222, #1a1a1a);
+      border-radius: 15px;
+      margin: 0 15px 15px;
+      padding: 25px 20px;
+      border: 1px solid #333;
+      position: relative;
+    }
+
+    /* Camera LCD Screen */
+    .camera-lcd {
+      background: var(--dslr-screen);
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lcd-content {
+      text-align: center;
+    }
+
+    .photographer-name {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.4rem;
+      color: var(--dslr-text);
+      margin-bottom: 5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .photographer-brand {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--dslr-accent);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .photographer-specialty {
+      display: inline-block;
+      background: rgba(248, 181, 0, 0.2);
+      color: var(--dslr-accent);
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(248, 181, 0, 0.3);
+    }
+
+    /* Camera Controls */
+    .camera-controls-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .control-button {
+      background: linear-gradient(145deg, #2a2a2a, #1e1e1e);
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 12px 5px;
+      color: var(--dslr-text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      min-height: 60px;
+    }
+
+    .control-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 181, 0, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .control-button:hover::before {
+      left: 100%;
+    }
+
+    .control-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--dslr-accent);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-view {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #3a2a00, #2a1f00);
+      border-color: var(--dslr-accent);
+    }
+
+    .btn-book {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #3a0a00, #2a0700);
+      border-color: var(--dslr-red);
+    }
+
+    .control-icon {
+      font-size: 1.2rem;
+      margin-bottom: 3px;
+    }
+
+    /* Camera Grip */
+    .camera-grip {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 120px;
+      background: linear-gradient(145deg, #151515, #0a0a0a);
+      border-radius: 10px 0 0 10px;
+      border: 1px solid #333;
+      border-right: none;
+      box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .grip-texture {
+      position: absolute;
+      top: 10px;
+      left: 5px;
+      right: 5px;
+      bottom: 10px;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.2) 2px,
+        rgba(0, 0, 0, 0.2) 4px
+      );
+      border-radius: 5px;
+    }
+
+    /* Camera Strap Lugs */
+    .strap-lug {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: var(--dslr-metal);
+      border-radius: 50%;
+      top: 30px;
+    }
+
+    .strap-lug.left {
+      left: 10px;
+    }
+
+    .strap-lug.right {
+      right: 10px;
+    }
+
+    /* Camera Status LEDs */
+    .status-leds {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: ledPulse 2s infinite;
+    }
+
+    .led.red {
+      background: var(--dslr-red);
+      animation-delay: 0s;
+    }
+
+    .led.green {
+      background: #4cd964;
+      animation-delay: 1s;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Empty State */
+    .empty-dslr {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+
+    .empty-lens-mount {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 2rem;
+      background: conic-gradient(from 0deg, #222, #444, #222);
+      border-radius: 50%;
+      border: 20px solid var(--dslr-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 
+        inset 0 0 40px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .empty-lens-mount::before {
+      content: '';
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border: 2px dashed #555;
+      border-radius: 50%;
+      animation: rotateEmpty 10s linear infinite;
+    }
+
+    @keyframes rotateEmpty {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-lens-mount i {
+      font-size: 3rem;
+      color: #444;
+      position: relative;
+      z-index: 2;
+    }
+
+    .empty-dslr h3 {
+      font-family: 'Exo 2', sans-serif;
+      color: var(--dslr-accent);
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .empty-dslr p {
+      color: #888;
+      font-size: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* DSLR Footer */
+    .dslr-footer {
+      background: var(--dslr-black);
+      border-top: 3px solid var(--dslr-accent);
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .footer-brand {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.2rem;
+      color: var(--dslr-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-specs {
+      font-family: 'Share Tech Mono', monospace;
+      color: #888;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Battery Indicator */
+    .battery-indicator {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--dslr-black);
+      padding: 0 10px;
+      color: var(--dslr-accent);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- DSLR Camera Header -->
+  <header class="dslr-header">
+    <div class="camera-top-panel">
+      <h1>
+        <a href="{% url 'user_view' %}">
+          <i class="fas fa-camera me-2"></i>HireLens
+        </a>
+      </h1>
+    </div>
+    <div class="brand-stripe"></div>
+    <div class="camera-specs">
+      <span class="megapixel">24.2MP</span>
+      <span class="separator mx-2">|</span>
+      <span class="sensor">Full Frame CMOS</span>
+      <span class="separator mx-2">|</span>
+      <span class="af-points">45-Point AF</span>
+    </div>
+  </header>
+
+  <!-- DSLR Camera Grid -->
+  <main class="dslr-grid">
+    {% for p in photographers %}
+    <div class="dslr-card">
+      <!-- Camera Strap Lugs -->
+      <div class="strap-lug left"></div>
+      <div class="strap-lug right"></div>
+
+      <!-- Status LEDs -->
+      <div class="status-leds">
+        <div class="led red"></div>
+        <div class="led green"></div>
+      </div>
+
+      <!-- Camera Top Section -->
+      <div class="camera-top-section">
+        <div class="hot-shoe"></div>
+        <div class="mode-dial">AUTO</div>
+      </div>
+
+      <!-- DSLR Lens Assembly -->
+      <div class="dslr-lens-assembly">
+        <div class="lens-ring"></div>
+        <div class="lens-mount">
+          <div class="lens-barrel">
+            {% if p.photographerimage %}
+            <img src="{{ p.photographerimage.url }}" alt="{{ p.fullname }}" class="photographer-lens-image">
+            {% else %}
+            <img src="{% static 'images/default-profile.jpg' %}" alt="Default" class="photographer-lens-image">
+            {% endif %}
+          </div>
+        </div>
+        <div class="lens-spec">
+          <i class="fas fa-aperture me-1"></i>{{ p.specialty|upper }}
+        </div>
+      </div>
+
+      <!-- Camera Body Main Section -->
+      <div class="camera-body-main">
+        <!-- Camera LCD Screen -->
+        <div class="camera-lcd">
+          <div class="lcd-content">
+            <div class="photographer-name">{{ p.fullname }}</div>
+            <div class="photographer-brand">{{ p.brandname }}</div>
+            <div class="photographer-specialty">{{ p.specialty }}</div>
+          </div>
+        </div>
+
+        <!-- Camera Controls -->
+        <div class="camera-controls-panel">
+          <a href="{% url 'single_details' p.id %}" class="control-button btn-view">
+            <i class="fas fa-eye control-icon"></i>
+            <span>VIEW PORTFOLIO</span>
+          </a>
+          <a href="{% url 'view_booking' %}" class="control-button btn-book">
+            <i class="fas fa-calendar-check control-icon"></i>
+            <span>BOOK SESSION</span>
+          </a>
+          
+          <!-- Additional Camera Controls -->
+          <div class="control-button">
+            <i class="fas fa-plus control-icon"></i>
+            <span>DETAILS</span>
+          </div>
+          <div class="control-button">
+            <i class="fas fa-star control-icon"></i>
+            <span>RATING</span>
+          </div>
+        </div>
+
+        <!-- Camera Grip -->
+        <div class="camera-grip">
+          <div class="grip-texture"></div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-dslr">
+      <div class="empty-lens-mount">
+        <i class="fas fa-camera-slash"></i>
+      </div>
+      <h3>NO LENS ATTACHED</h3>
+      <p>Insert photographer SD card or connect via USB to load profiles</p>
+    </div>
+    {% endfor %}
+  </main>
+
+  <!-- DSLR Footer -->
+  <footer class="dslr-footer">
+    <div class="battery-indicator">
+      <i class="fas fa-battery-three-quarters me-1"></i> 78%
+    </div>
+    <div class="footer-brand">HireLens Community</div>
+    <div class="footer-specs">
+      © 2025 Professional Photographers Alliance
+      <span class="separator mx-2">•</span>
+      Serial: DSLR-HL-{{ "now"|date:"ymd" }}
+    </div>
+  </footer>
+
+  <script>
+    // DSLR Camera Interaction Effects
+    document.addEventListener('DOMContentLoaded', function() {
+      const dslrCards = document.querySelectorAll('.dslr-card');
+      
+      // Add autofocus sound effect simulation
+      dslrCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          // Lens focus animation
+          const lensImage = this.querySelector('.photographer-lens-image');
+          lensImage.style.transition = 'transform 0.3s ease';
+          lensImage.style.transform = 'scale(1.1)';
+          
+          // Status LED animation
+          const redLed = this.querySelector('.led.red');
+          if (redLed) {
+            redLed.style.animation = 'ledPulse 0.5s infinite';
+          }
+          
+          // Add subtle vibration effect
+          this.style.transform = 'translateY(-10px) scale(1.02) rotateX(1deg)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          const lensImage = this.querySelector('.photographer-lens-image');
+          lensImage.style.transform = 'scale(1)';
+          
+          const redLed = this.querySelector('.led.red');
+          if (redLed) {
+            redLed.style.animation = 'ledPulse 2s infinite';
+          }
+          
+          this.style.transform = 'translateY(0) scale(1) rotateX(0)';
+        });
+        
+        // Button click simulation
+        const buttons = card.querySelectorAll('.control-button');
+        buttons.forEach(button => {
+          button.addEventListener('mousedown', function() {
+            this.style.transform = 'translateY(0) scale(0.98)';
+          });
+          
+          button.addEventListener('mouseup', function() {
+            this.style.transform = 'translateY(-2px)';
+          });
+        });
+      });
+      
+      // Simulate camera shutter sound on page load
+      const shutterSound = () => {
+        console.log('📸 Shutter sound effect');
+        // In a real implementation, you would play an audio file here
+      };
+      
+      // Initial shutter effect
+      setTimeout(shutterSound, 1000);
+      
+      // Battery indicator animation
+      const batteryIndicator = document.querySelector('.battery-indicator i');
+      let batteryLevel = 78;
+      
+      setInterval(() => {
+        batteryLevel -= 0.1;
+        if (batteryLevel < 20) {
+          batteryIndicator.className = 'fas fa-battery-quarter me-1';
+          batteryIndicator.style.color = 'var(--dslr-red)';
+        } else if (batteryLevel < 50) {
+          batteryIndicator.className = 'fas fa-battery-half me-1';
+          batteryIndicator.style.color = 'var(--dslr-accent)';
+        }
+        
+        // Update battery percentage display
+        const percentageElement = batteryIndicator.nextElementSibling;
+        if (percentageElement) {
+          percentageElement.textContent = ` ${Math.max(0, Math.floor(batteryLevel))}%`;
+        }
+      }, 10000); // Update every 10 seconds
+    });
+  </script>
+</body>
+
+</html>

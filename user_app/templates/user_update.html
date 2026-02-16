@@ -1,0 +1,435 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireLens - Edit Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/><path d='M20 7h-1.05l-1.2-1.6a1 1 0 0 0-.8-.4H7.05a1 1 0 0 0-.8.4L5.05 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>">
+  <style>
+        :root {
+            --primary-dark: #0A2342;
+            --primary-light: #2A5C8D;
+            --accent-gold: #D4AF37;
+            --neutral-light: #F8F9FA;
+            --neutral-dark: #212529;
+            --light-gray: #e9ecef;
+            --gradient-primary: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--neutral-dark);
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .registration-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            margin: 0 auto;
+            max-width: 450px;
+        }
+        
+        .registration-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .registration-header h2 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .registration-header p {
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .registration-body {
+            padding: 2rem;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 0.25rem rgba(42, 92, 141, 0.25);
+        }
+        
+        .input-group-text {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .btn-register {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            padding: 0.8rem;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .btn-register.active {
+            opacity: 1;
+            cursor: pointer;
+            background: #2254a4;
+        }
+        
+        .btn-register.active:hover {
+            background: #32c12a;
+            transform: translateY(-2px);
+        }
+        
+        .terms-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .terms-text a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6c757d;
+        }
+        
+        .login-link a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .divider-text {
+            padding: 0 1rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .social-btn.twitter {
+            color: #1DA1F2;
+        }
+        
+        .social-btn.facebook {
+            color: #4267B2;
+        }
+        
+        .password-toggle {
+            cursor: pointer;
+            background: var(--light-gray);
+            border: 1px solid #ced4da;
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+        
+        /* Image Upload Styles */
+        .image-upload-container {
+            margin-bottom: 1.5rem;
+        }
+        
+        .image-preview-container {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .image-preview {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--light-gray);
+        }
+        
+        .upload-btn {
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .upload-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .upload-btn i {
+            margin-right: 0.5rem;
+        }
+        
+        .file-name {
+            margin-left: 1rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        /* Hide the actual file input but make the label work properly */
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        /* Error message styling */
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        @media (max-width: 576px) {
+            .registration-container {
+                margin: 0 15px;
+            }
+            
+            .registration-header, .registration-body {
+                padding: 1.5rem;
+            }
+            
+            .social-login {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .image-preview {
+                max-width: 120px;
+                max-height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="registration-container">
+      <div class="registration-header">
+        <h2><i class="fas fa-user-edit me-2"></i>Edit Profile</h2>
+        <p>Update your HireLens account information</p>
+      </div>
+
+      <div class="registration-body">
+        {% if messages %}
+        <div class="mb-3">
+          {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'update_user' user.id %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="fullName" class="form-label">Full Name *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-user"></i></span>
+              <input type="text" class="form-control" id="fullName" name="name"
+                value="{{ user.name }}" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+              <input type="email" class="form-control" id="email" name="email"
+                value="{{ user.email }}" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="address" class="form-label">Address *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-home"></i></span>
+              <input type="text" class="form-control" id="address" name="address"
+                value="{{ user.address }}" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone Number *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-phone"></i></span>
+              <input type="tel" class="form-control" id="phone" name="phone"
+                value="{{ user.phone }}" required>
+            </div>
+          </div>
+
+          <!-- Profile Image Section -->
+          <div class="image-upload-container">
+            <label class="form-label">Profile Picture</label>
+            <div class="d-flex align-items-center">
+              <div class="file-input-wrapper">
+                <button type="button" class="upload-btn">
+                  <i class="fas fa-cloud-upload-alt"></i> Choose Image
+                </button>
+                <input type="file" id="profileImage" name="userimage" accept="image/*">
+              </div>
+              <span class="file-name" id="fileName">No file chosen</span>
+            </div>
+
+            {% if user.userimage %}
+            <div class="image-preview-container" style="display:block;">
+              <img src="{{ user.userimage.url }}" alt="Current Image" class="image-preview">
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Change Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" name="password"
+                placeholder="Enter new password (optional)">
+              <span class="password-toggle" id="passwordToggle">
+                <i class="fas fa-eye"></i>
+              </span>
+            </div>
+            <div class="form-text">Leave blank if you don’t want to change your password.</div>
+          </div>
+
+          <button type="submit" class="btn btn-register active">Update Profile</button>
+
+          <div class="login-link">
+            <a href="{% url 'user_view' %}"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Password visibility toggle
+    const passwordToggle = document.getElementById('passwordToggle');
+    const passwordField = document.getElementById('password');
+    if (passwordToggle) {
+      passwordToggle.addEventListener('click', () => {
+        const type = passwordField.type === 'password' ? 'text' : 'password';
+        passwordField.type = type;
+        passwordToggle.querySelector('i').classList.toggle('fa-eye');
+        passwordToggle.querySelector('i').classList.toggle('fa-eye-slash');
+      });
+    }
+
+    // File name display
+    const profileImageInput = document.getElementById('profileImage');
+    const fileName = document.getElementById('fileName');
+    if (profileImageInput) {
+      profileImageInput.addEventListener('change', function () {
+        if (this.files.length > 0) {
+          fileName.textContent = this.files[0].name;
+        } else {
+          fileName.textContent = 'No file chosen';
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

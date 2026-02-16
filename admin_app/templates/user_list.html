@@ -1,0 +1,105 @@
+{% extends 'admin_dash.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="card shadow-sm border-0 rounded">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Users List</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Images</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{ i.id }}</td>
+                            <td>{{ i.name }}</td>
+                            <td>{{ i.email }}</td>
+                            <td>{{ i.phone }}</td>
+                            <td>{{ i.address }}</td>
+                            <td>
+                                <img src="{{ i.userimage.url }}" alt="Profile Image"
+                                    class="table-img img-thumbnail">
+                            </td>
+                            <td class="text-center">
+                                <!-- Edit Button -->
+                                <a href="{% url 'edit_profile' id=i.id %}" class="btn btn-edit btn-xs me-1" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <!-- Delete Button -->
+                                <a href="{% url 'delete_user' id=i.id %}" class="btn btn-delete btn-xs" title="Delete"
+                                    onclick="return confirm('Are you sure you want to delete this profile?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-3">No photographers found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Table Images */
+.table-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+/* Small Button Base */
+.btn-xs {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+/* Edit Button - Gradient Premium Look */
+.btn-edit {
+    background: linear-gradient(135deg, #2c51f5 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+.btn-edit:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Delete Button - Premium Red */
+.btn-delete {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+}
+.btn-delete:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+</style>
+{% endblock %}

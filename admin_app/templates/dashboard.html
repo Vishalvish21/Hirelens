@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireLens - Admin Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+          <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/><path d='M20 7h-1.05l-1.2-1.6a1 1 0 0 0-.8-.4H7.05a1 1 0 0 0-.8.4L5.05 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --dark: #2d3748;
+            --light: #f8f9fa;
+            --gray: #a0aec0;
+            --sidebar-width: 250px;
+            --sidebar-collapsed-width: 70px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar Styles */
+        #sidebar {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            height: 100vh;
+            width: var(--sidebar-width);
+            position: fixed;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+        
+        #sidebar .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #sidebar .sidebar-header h3 {
+            font-weight: 600;
+            margin-bottom: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        #sidebar.collapsed .sidebar-header h3 {
+            opacity: 0;
+        }
+        
+        #sidebar .sidebar-content {
+            padding: 20px 0;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        
+        #sidebar ul.components {
+            padding: 0;
+            list-style: none;
+        }
+        
+        #sidebar ul li {
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        #sidebar ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        #sidebar ul li a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+        
+        #sidebar ul li a i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        #sidebar.collapsed ul li a span {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        #sidebar.collapsed ul li a i {
+            margin-right: 0;
+        }
+        
+        #sidebar .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        /* Toggle Button */
+        #sidebarCollapse {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            position: absolute;
+            right: -15px;
+            top: 20px;
+            z-index: 1001;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        #sidebarCollapse:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+        
+        /* Main Content */
+        #content {
+            width: calc(100% - var(--sidebar-width));
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+        
+        #content.expanded {
+            width: calc(100% - var(--sidebar-collapsed-width));
+            margin-left: var(--sidebar-collapsed-width);
+        }
+        
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .dashboard-header h1 {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid var(--primary);
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stats-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stats-card p {
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+        
+        /* Charts */
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-header h3 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Recent Activity */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content h5 {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .activity-content p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+        
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                width: var(--sidebar-collapsed-width);
+                text-align: center;
+            }
+            
+            #sidebar.collapsed {
+                width: 0;
+            }
+            
+            #content {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            #content.expanded {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            #sidebarCollapse {
+                right: -15px;
+            }
+        }
+        
+        /* Premium Enhancements */
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .premium-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .premium-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .premium-card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .badge-premium {
+            background: linear-gradient(135deg, var(--accent), #ff8e8e);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-camera me-2"></i>HireLens</h3>
+        </div>
+        
+        <button type="button" id="sidebarCollapse" class="btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="sidebar-content">
+            <ul class="components">
+                <li>
+                    <a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-users"></i> <span>Photographers</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-calendar-alt"></i> <span>Bookings</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-image"></i> <span>Portfolio</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-comments"></i> <span>Messages</span> <span class="badge badge-premium ms-2">5</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-chart-bar"></i> <span>Analytics</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fas fa-question-circle"></i> <span>Support</span></a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=6a11cb&color=fff" alt="Admin User">
+                <div>
+                    <h6 class="mb-0">Admin User</h6>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content">
+        <div class="dashboard-header">
+            <h1>Dashboard Overview</h1>
+            <div class="user-info d-none d-md-flex">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=6a11cb&color=fff" alt="Admin User">
+                <div>
+                    <h6 class="mb-0">Admin User</h6>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Section -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card premium-card">
+                    <i class="fas fa-users gradient-text"></i>
+                    <h3>1,254</h3>
+                    <p>Total Photographers</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar gradient-bg" role="progressbar" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card premium-card">
+                    <i class="fas fa-calendar-check gradient-text"></i>
+                    <h3>324</h3>
+                    <p>Active Bookings</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar gradient-bg" role="progressbar" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card premium-card">
+                    <i class="fas fa-dollar-sign gradient-text"></i>
+                    <h3>$12,580</h3>
+                    <p>Monthly Revenue</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar gradient-bg" role="progressbar" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stats-card premium-card">
+                    <i class="fas fa-image gradient-text"></i>
+                    <h3>8,742</h3>
+                    <p>Portfolio Images</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar gradient-bg" role="progressbar" style="width: 45%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts and Activity Section -->
+        <div class="row mt-4">
+            <div class="col-lg-8">
+                <div class="chart-container premium-card">
+                    <div class="chart-header">
+                        <h3>Revenue Analytics</h3>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary active">Monthly</button>
+                            <button class="btn btn-sm btn-outline-secondary">Quarterly</button>
+                            <button class="btn btn-sm btn-outline-secondary">Yearly</button>
+                        </div>
+                    </div>
+                    <!-- Placeholder for chart -->
+                    <div class="chart-placeholder" style="height: 300px; background: #f8f9fa; border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                        <p class="text-muted">Revenue Chart Visualization</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container premium-card">
+                    <div class="chart-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon gradient-bg">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>New photographer registered</h5>
+                                <p>John Doe joined HireLens</p>
+                            </div>
+                            <div class="activity-time">2 min ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gradient-bg">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>New booking confirmed</h5>
+                                <p>Wedding photography package</p>
+                            </div>
+                            <div class="activity-time">1 hour ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gradient-bg">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>Portfolio updated</h5>
+                                <p>Sarah Johnson added 12 new images</p>
+                            </div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gradient-bg">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>New review received</h5>
+                                <p>Michael Smith rated 5 stars</p>
+                            </div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional Content -->
+        <div class="row mt-4">
+            <div class="col-lg-6">
+                <div class="chart-container premium-card">
+                    <div class="premium-card-header">
+                        <h4 class="mb-0">Top Photographers</h4>
+                    </div>
+                    <div class="p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=2575fc&color=fff" class="rounded-circle me-3" width="50" alt="Emma Wilson">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Emma Wilson</h6>
+                                <small class="text-muted">Wedding Photography</small>
+                            </div>
+                            <span class="badge-premium">4.9 ★</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://ui-avatars.com/api/?name=James+Smith&background=6a11cb&color=fff" class="rounded-circle me-3" width="50" alt="James Smith">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">James Smith</h6>
+                                <small class="text-muted">Portrait Photography</small>
+                            </div>
+                            <span class="badge-premium">4.8 ★</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://ui-avatars.com/api/?name=Olivia+Brown&background=ff6b6b&color=fff" class="rounded-circle me-3" width="50" alt="Olivia Brown">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Olivia Brown</h6>
+                                <small class="text-muted">Fashion Photography</small>
+                            </div>
+                            <span class="badge-premium">4.9 ★</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container premium-card">
+                    <div class="premium-card-header">
+                        <h4 class="mb-0">Quick Actions</h4>
+                    </div>
+                    <div class="p-3">
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <button class="btn btn-premium w-100 py-3">
+                                    <i class="fas fa-plus-circle fa-2x mb-2"></i><br>
+                                    Add Photographer
+                                </button>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <button class="btn btn-premium w-100 py-3">
+                                    <i class="fas fa-chart-line fa-2x mb-2"></i><br>
+                                    View Reports
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-premium w-100 py-3">
+                                    <i class="fas fa-cog fa-2x mb-2"></i><br>
+                                    Settings
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-premium w-100 py-3">
+                                    <i class="fas fa-bell fa-2x mb-2"></i><br>
+                                    Notifications
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const content = document.getElementById('content');
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
+            
+            sidebarCollapse.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                content.classList.toggle('expanded');
+                
+                // Change icon based on state
+                const icon = this.querySelector('i');
+                if (sidebar.classList.contains('collapsed')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-chevron-right');
+                } else {
+                    icon.classList.remove('fa-chevron-right');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Handle responsive behavior
+            function handleResize() {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.add('collapsed');
+                    content.classList.remove('expanded');
+                    sidebarCollapse.querySelector('i').classList.remove('fa-bars');
+                    sidebarCollapse.querySelector('i').classList.add('fa-chevron-right');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                    content.classList.remove('expanded');
+                    sidebarCollapse.querySelector('i').classList.remove('fa-chevron-right');
+                    sidebarCollapse.querySelector('i').classList.add('fa-bars');
+                }
+            }
+            
+            // Initial call
+            handleResize();
+            
+            // Add resize listener
+            window.addEventListener('resize', handleResize);
+        });
+    </script>
+</body>
+</html>

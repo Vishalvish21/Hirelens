@@ -1,0 +1,967 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h4 {
+            color: white;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            margin: 0.25rem 0;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left: 3px solid white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            margin-right: 12px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .top-header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .content-wrapper {
+            padding: 0 2rem 2rem;
+        }
+
+        /* Cards */
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .stats-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .stats-icon.photos { background: var(--primary-color); }
+        .stats-icon.clients { background: var(--success-color); }
+        .stats-icon.bookings { background: var(--warning-color); }
+        .stats-icon.revenue { background: var(--accent-color); }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        .stats-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        /* Data Cards */
+        .data-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header-custom {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .card-header-custom h5 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .card-body-custom {
+            padding: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background: #4f46e5;
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: var(--card-shadow);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-item:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        /* Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-confirmed { background: #d1fae5; color: #065f46; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-progress { background: #dbeafe; color: #1e40af; }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: #f8fafc;
+        }
+
+        /* Form Styles */
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-header {
+                padding: 1rem;
+            }
+            
+            .content-wrapper {
+                padding: 0 1rem 1rem;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="fas fa-camera-retro me-2"></i>PhotoStudio</h4>
+        </div>
+        <ul class="sidebar-nav list-unstyled">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-pie"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="photos">
+                    <i class="fas fa-images"></i>Gallery
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="clients">
+                    <i class="fas fa-users"></i>Clients
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="bookings">
+                    <i class="fas fa-calendar-alt"></i>Bookings
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="fas fa-cog"></i>Settings
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    # Main Content 
+    <div class="main-content">
+       #Header 
+        <header class="top-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-secondary d-md-none me-3" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h3 class="mb-0" id="pageTitle">Dashboard</h3>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary position-relative" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">New booking request</a></li>
+                        <li><a class="dropdown-item" href="#">Photo upload complete</a></li>
+                        <li><a class="dropdown-item" href="#">Client message</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            #Dashboard Section
+            <div id="dashboard-section" class="content-section">
+                # Stats Row 
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-icon photos">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <h3 class="stats-number">1,234</h3>
+                            <p class="stats-label">Total Photos</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-icon clients">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="stats-number">89</h3>
+                            <p class="stats-label">Active Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-icon bookings">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <h3 class="stats-number">23</h3>
+                            <p class="stats-label">This Month</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-icon revenue">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="stats-number">$12,450</h3>
+                            <p class="stats-label">Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+               #Recent Activity 
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="data-card">
+                            <div class="card-header-custom">
+                                <h5>Recent Bookings</h5>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Client</th>
+                                                <th>Event</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                                            <span class="text-white fw-bold">JS</span>
+                                                        </div>
+                                                        John Smith
+                                                    </div>
+                                                </td>
+                                                <td>Wedding</td>
+                                                <td>Mar 15, 2024</td>
+                                                <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                                            <span class="text-white fw-bold">EJ</span>
+                                                        </div>
+                                                        Emily Johnson
+                                                    </div>
+                                                </td>
+                                                <td>Portrait</td>
+                                                <td>Mar 20, 2024</td>
+                                                <td><span class="status-badge status-pending">Pending</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                                            <span class="text-white fw-bold">MB</span>
+                                                        </div>
+                                                        Michael Brown
+                                                    </div>
+                                                </td>
+                                                <td>Corporate</td>
+                                                <td>Mar 25, 2024</td>
+                                                <td><span class="status-badge status-progress">In Progress</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">View</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="data-card">
+                            <div class="card-header-custom">
+                                <h5>Quick Actions</h5>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                                        <i class="fas fa-plus me-2"></i>Add Photos
+                                    </button>
+                                    <button class="btn btn-outline-custom" data-bs-toggle="modal" data-bs-target="#clientModal">
+                                        <i class="fas fa-user-plus me-2"></i>New Client
+                                    </button>
+                                    <button class="btn btn-outline-custom">
+                                        <i class="fas fa-calendar-plus me-2"></i>Schedule Booking
+                                    </button>
+                                    <button class="btn btn-outline-custom">
+                                        <i class="fas fa-chart-bar me-2"></i>View Reports
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            # Photos Section
+            <div id="photos-section" class="content-section d-none">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <button class="btn btn-primary-custom me-2" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                            <i class="fas fa-upload me-1"></i>Upload Photos
+                        </button>
+                        <button class="btn btn-outline-custom">
+                            <i class="fas fa-folder-plus me-1"></i>New Album
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search photos...">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <h5>Photo Gallery</h5>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-secondary active">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="photo-grid">
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=1" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=2" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=3" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=4" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=5" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="photo-item">
+                                <img src="https://picsum.photos/200/200?random=6" alt="Photo">
+                                <div class="photo-overlay">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            # Clients Section 
+            <div id="clients-section" class="content-section d-none">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#clientModal">
+                            <i class="fas fa-user-plus me-1"></i>Add Client
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search clients...">
+                            <button class="btn btn-outline-secondary">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="card-header-custom">
+                        <h5>Client Management</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Client</th>
+                                        <th>Event</th>
+                                        <th>Duration</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">Mar 15, 2024</div>
+                                            <small class="text-muted">10:00 AM</small>
+                                        </td>
+                                        <td>John & Sarah</td>
+                                        <td>Wedding</td>
+                                        <td>8 hours</td>
+                                        <td class="fw-bold">$2,500</td>
+                                        <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">Mar 20, 2024</div>
+                                            <small class="text-muted">2:00 PM</small>
+                                        </td>
+                                        <td>Emily Johnson</td>
+                                        <td>Portrait</td>
+                                        <td>2 hours</td>
+                                        <td class="fw-bold">$400</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">Mar 25, 2024</div>
+                                            <small class="text-muted">9:00 AM</small>
+                                        </td>
+                                        <td>Corporate Event</td>
+                                        <td>Business</td>
+                                        <td>4 hours</td>
+                                        <td class="fw-bold">$800</td>
+                                        <td><span class="status-badge status-progress">In Progress</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                            <button class="btn btn-sm btn-outline-secondary">Edit</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            # Settings Section 
+            <div id="settings-section" class="content-section d-none">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="data-card">
+                            <div class="card-header-custom">
+                                <h5>Business Settings</h5>
+                            </div>
+                            <div class="card-body-custom">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Business Name</label>
+                                            <input type="text" class="form-control" value="PhotoStudio Pro">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Contact Email</label>
+                                            <input type="email" class="form-control" value="info@photostudio.com">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" value="+1 (555) 123-4567">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Website</label>
+                                            <input type="url" class="form-control" value="www.photostudio.com">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Business Address</label>
+                                        <textarea class="form-control" rows="3">123 Photography Lane, Creative City, CC 12345</textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary-custom">Save Changes</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="data-card">
+                            <div class="card-header-custom">
+                                <h5>Account Settings</h5>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-custom">
+                                        <i class="fas fa-key me-2"></i>Change Password
+                                    </button>
+                                    <button class="btn btn-outline-custom">
+                                        <i class="fas fa-shield-alt me-2"></i>Security Settings
+                                    </button>
+                                    <button class="btn btn-outline-custom">
+                                        <i class="fas fa-download me-2"></i>Export Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <div class="card-header-custom">
+                                <h5>Notifications</h5>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Email Notifications
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="bookingAlerts" checked>
+                                    <label class="form-check-label" for="bookingAlerts">
+                                        Booking Alerts
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="paymentNotifications">
+                                    <label class="form-check-label" for="paymentNotifications">
+                                        Payment Notifications
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    #Upload Modal
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Photos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="upload-area">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                        <h5>Drag and drop your photos here</h5>
+                        <p class="text-muted">or click to browse files</p>
+                        <button type="button" class="btn btn-primary-custom">Choose Files</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    # Client Modal 
+    <div class="modal fade" id="clientModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Client</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom">Add Client</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    # Booking Modal
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Booking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Client Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Event Type</label>
+                                <select class="form-control">
+                                    <option>Wedding</option>
+                                    <option>Portrait</option>
+                                    <option>Corporate</option>
+                                    <option>Family</option>
+                                    <option>Event</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Time</label>
+                                <input type="time" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Duration (hours)</label>
+                                <input type="number" class="form-control" min="1" max="12" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Amount ($)</label>
+                                <input type="number" class="form-control" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom">Create Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    # Bootstrap JS 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    #Simple Navigation Script 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('pageTitle');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+
+            // Section navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all nav links
+                    navLinks.forEach(nl => nl.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.add('d-none');
+                    });
+                    
+                    // Show selected section
+                    const sectionName = this.dataset.section;
+                    const targetSection = document.getElementById(sectionName + '-section');
+                    if (targetSection) {
+                        targetSection.classList.remove('d-none');
+                    }
+                    
+                    // Update page title
+                    const sectionTitles = {
+                        'dashboard': 'Dashboard',
+                        'photos': 'Gallery',
+                        'clients': 'Clients',
+                        'bookings': 'Bookings',
+                        'settings': 'Settings'
+                    };
+                    pageTitle.textContent = sectionTitles[sectionName] || 'Dashboard';
+                });
+            });
+
+            // Mobile sidebar toggle
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('show');
+                });
+            }
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 && 
+                    !sidebar.contains(e.target) && 
+                    !sidebarToggle.contains(e.target)) {
+                    sidebar.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html> -->

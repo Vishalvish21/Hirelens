@@ -1,0 +1,124 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Gallery Header -->
+<section class="gallery-header text-center py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">HireLens Community</h1>
+        <p class="lead">Explore our stunning collection of events!</p>
+        <a href="{% url 'addimg' %}" class="add-image-btn">
+            <i class="fas fa-plus"></i> Add Your Images
+        </a>
+    </div>
+</section>
+
+<!-- Filter Buttons -->
+<div class="container mb-4">
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="wedding">Weddings</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="portrait">Portraits</button>
+        <button class="filter-btn" data-filter="event">Special Events</button>
+    </div>
+</div>
+
+<!-- Gallery Grid -->
+<section class="gallery-section mb-5">
+    <div class="container">
+        <div class="row" id="gallery-container">
+            {% for image in gallery_images %}
+            <div class="col-md-6 col-lg-3 gallery-col" data-category="{{ image.category }}">
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imageModal"
+                     data-title="{{ image.title }}" data-description="{{ image.description }}"
+                     data-image="{{ image.image.url }}">
+                    <img src="{{ image.image.url }}" alt="{{ image.title }}" class="img-fluid">
+                    <span class="event-tag">
+                        {% if image.category == 'wedding' %}Wedding{% elif image.category == 'corporate' %}Corporate{% elif image.category == 'portrait' %}Portrait{% elif image.category == 'event' %}Special Event{% else %}Event{% endif %}
+                    </span>
+                    <div class="gallery-overlay">
+                        <h5>{{ image.title }}</h5>
+                        <p class="mb-0">Click to preview</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-images fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">No images yet</h3>
+                <p class="text-muted">Be the first to add images to our gallery!</p>
+                <a href="{% url 'addimg' %}" class="add-image-btn">
+                    <i class="fas fa-plus"></i> Add Your First Image
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Image Preview Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" class="img-fluid" src="" alt="">
+                <p class="mt-3" id="modalDescription"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="bookNowBtn">Book Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryCols = document.querySelectorAll('.gallery-col');
+    const modal = new bootstrap.Modal(document.getElementById('imageModal'));
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalImage = document.getElementById('modalImage');
+    const bookNowBtn = document.getElementById('bookNowBtn');
+
+    // Filter images
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const filter = this.dataset.filter;
+            galleryCols.forEach(col => {
+                if (filter === 'all' || col.dataset.category === filter) {
+                    col.style.display = 'block';
+                } else {
+                    col.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Open modal
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', function() {
+            modalTitle.textContent = this.dataset.title;
+            modalDescription.textContent = this.dataset.description;
+            modalImage.src = this.dataset.image;
+            bookNowBtn.style.display = 'inline-block';
+        });
+    });
+
+    bookNowBtn.addEventListener('click', function() {
+        alert('Booking functionality to be implemented!');
+        modal.hide();
+    });
+});
+</script>
+
+{% endblock %}

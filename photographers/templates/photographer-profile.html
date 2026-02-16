@@ -1,0 +1,420 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold">Photographer Profile</h1>
+                <p class="lead mb-0">View and showcase your professional portfolio</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'edit_photographer' photographer.id %}" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-edit me-2"></i>Edit Profile
+                </a>
+                <a href="{% url 'view_dash' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profile Content -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Profile Header -->
+            <div class="profile-header text-center mb-5">
+                <div class="profile-image-container mb-4">
+                    {% if photographer.photographerimage %}
+                    <img src="{{ photographer.photographerimage.url }}" alt="{{ photographer.fullname }}"
+                        class="profile-image rounded-circle shadow">
+                    {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/9203/9203764.png" alt="Default"
+                        class="profile-image rounded-circle shadow">
+                    {% endif %}
+                    <div class="profile-badge">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+
+                <h1 class="profile-name mb-2">{{ photographer.fullname }}</h1>
+                <p class="profile-title text-primary mb-3">{{ photographer.get_specialty_display }}</p>
+
+                <div class="profile-location mb-4">
+                    <i class="fas fa-map-marker-alt me-2"></i>
+                    {{ photographer.city }}, {{ photographer.location }}
+                </div>
+
+                <!-- Portfolio Gallery Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="section-title mb-0">Portfolio Gallery</h3>
+                    <div>
+                        {% if request.session.user_type == 'photographer' and request.session.userid == photographer.id %}
+                        <a href="{% url 'photographer_create_post' %}" class="btn btn-primary me-2">
+                            <i class="fas fa-plus me-2"></i>Create Post
+                        </a>
+                        <a href="{% url 'addimg' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-images me-2"></i>Add to Gallery
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Profile Stats -->
+                <div class="profile-stats row justify-content-center mb-4">
+                    <div class="col-md-4">
+                        <div class="stat-card text-center p-3">
+                            <div class="stat-value text-primary">{{ photographer.works_completed }}</div>
+                            <div class="stat-label text-muted">Projects Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card text-center p-3">
+                            <div class="stat-value text-primary">{{ photographer.experience_years }}</div>
+                            <div class="stat-label text-muted">Years Experience</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card text-center p-3">
+                            <div class="stat-value text-primary">{{ photographer.get_total_bookings }}</div>
+                            <div class="stat-label text-muted">Total Bookings</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio Section -->
+            <div class="bio-section mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="card-title mb-3">About Me</h4>
+                        <p class="card-text lead">{{ photographer.bio }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills & Equipment -->
+            <div class="row mb-5">
+                {% if photographer.skills %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-3">
+                                <i class="fas fa-tools text-primary me-2"></i>Skills
+                            </h4>
+                            <div class="skills-list">
+                                {% for skill in photographer.get_skills_list %}
+                                <span class="badge bg-light text-dark me-2 mb-2 p-2">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if photographer.camera %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-3">
+                                <i class="fas fa-camera text-primary me-2"></i>Equipment
+                            </h4>
+                            <div class="equipment-list">
+                                {% for camera in photographer.get_camera_list %}
+                                <span class="badge bg-light text-dark me-2 mb-2 p-2">{{ camera }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Additional Info -->
+            <div class="row mb-5">
+                {% if photographer.availability %}
+                <div class="col-md-4 mb-3">
+                    <div class="info-card text-center p-3 border rounded">
+                        <i class="fas fa-calendar-check fa-2x text-primary mb-2"></i>
+                        <h5>Availability</h5>
+                        <p class="text-muted mb-0">{{ photographer.get_availability_display }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if photographer.experience %}
+                <div class="col-md-4 mb-3">
+                    <div class="info-card text-center p-3 border rounded">
+                        <i class="fas fa-chart-line fa-2x text-primary mb-2"></i>
+                        <h5>Experience Level</h5>
+                        <p class="text-muted mb-0">{{ photographer.get_experience_display }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if photographer.hourly_rate %}
+                <div class="col-md-4 mb-3">
+                    <div class="info-card text-center p-3 border rounded">
+                        <i class="fas fa-inr fa-2x text-primary mb-2"></i>
+                        <h5>Hourly Rate</h5>
+                        <p class="text-muted mb-0">₹{{ photographer.hourly_rate }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Portfolio Section -->
+            <div class="portfolio-section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="section-title mb-0">Portfolio Gallery</h3>
+                    <a href="{% url 'addimg' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add New Image
+                    </a>
+                </div>
+
+                <div class="row">
+                    {% for image in photographer.gallery_images.all %}
+                    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm image-card">
+                            <div class="position-relative">
+                                <img src="{{ image.image.url }}" class="card-img-top portfolio-image"
+                                    alt="{{ image.title }}">
+                                <span class="badge bg-primary position-absolute top-0 end-0 m-2">{{ image.get_category_display }}</span>
+                                {% if image.is_premium %}
+                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
+                                    <i class="fas fa-crown"></i>
+                                </span>
+                                {% endif %}
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">{{ image.title|truncatewords:4 }}</h6>
+                                <p class="card-text text-muted small mb-2">{{ image.description|truncatewords:8 }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">{{ image.uploaded_at|date:"M d, Y" }}</small>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-primary view-image"
+                                            data-image="{{ image.image.url }}" data-title="{{ image.title }}"
+                                            data-description="{{ image.description }}">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                        <a href="{% url 'delete_image' image.id %}"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this image?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i class="fas fa-images display-1 text-muted mb-3"></i>
+                            <h4 class="text-muted">No portfolio images yet</h4>
+                            <p class="text-muted mb-4">Start building your portfolio by adding your best work!</p>
+                            <a href="{% url 'addimg' %}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add Your First Image
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalTitle">Image Title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="" class="img-fluid rounded">
+                <p id="modalDescription" class="mt-3 text-muted"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+        color: white;
+    }
+
+    .profile-image-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .profile-image {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-badge {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: var(--accent-gold);
+        color: var(--primary-dark);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid white;
+    }
+
+    .profile-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+
+    .profile-title {
+        font-size: 1.25rem;
+        font-weight: 500;
+    }
+
+    .profile-location {
+        font-size: 1.1rem;
+        color: #6c757d;
+    }
+
+    .stat-card {
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .section-title {
+        position: relative;
+        padding-bottom: 0.5rem;
+        font-family: 'Playfair Display', serif;
+        font-weight: 600;
+    }
+
+    .section-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--accent-gold);
+    }
+
+    .info-card {
+        transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .portfolio-image {
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .image-card:hover .portfolio-image {
+        transform: scale(1.05);
+    }
+
+    .skills-list .badge,
+    .equipment-list .badge {
+        font-size: 0.85rem;
+        border: 1px solid #dee2e6;
+    }
+
+    @media (max-width: 768px) {
+        .profile-image {
+            width: 120px;
+            height: 120px;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .page-header .btn {
+            margin-top: 1rem;
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .profile-stats .col-md-4 {
+            margin-bottom: 1rem;
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Image modal functionality
+        const viewButtons = document.querySelectorAll('.view-image');
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        const modalTitle = document.getElementById('imageModalTitle');
+        const modalImage = document.getElementById('modalImage');
+        const modalDescription = document.getElementById('modalDescription');
+
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const imageUrl = this.getAttribute('data-image');
+                const title = this.getAttribute('data-title');
+                const description = this.getAttribute('data-description');
+
+                modalTitle.textContent = title;
+                modalImage.src = imageUrl;
+                modalImage.alt = title;
+                modalDescription.textContent = description;
+
+                imageModal.show();
+            });
+        });
+    });
+</script>
+{% endblock %}
