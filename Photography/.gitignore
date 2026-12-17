@@ -1,8 +1,19 @@
-venv/
-virtual123/
-env/
+# Python cache
 __pycache__/
 *.py[cod]
-.env
+
+# Virtual environment
+venv/
+env/
+virtual123/
+
+# Django
 db.sqlite3
+media/
 staticfiles/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
