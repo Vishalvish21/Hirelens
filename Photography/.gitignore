@@ -1,0 +1,8 @@
+venv/
+virtual123/
+env/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+staticfiles/
