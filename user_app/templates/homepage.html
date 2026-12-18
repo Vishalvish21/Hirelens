@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1931">
     <title>HireLens - Premium Photography Community</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,62 +18,153 @@
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232c3e50'><path d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/><path d='M20 7h-1.05l-1.2-1.6a1 1 0 0 0-.8-.4H7.05a1 1 0 0 0-.8.4L5.05 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-8 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>">
     <style>
+        /* ============================================================
+           1. DESIGN TOKENS
+           ============================================================ */
         :root {
             --primary-dark: #0A1931;
             --primary-light: #185ADB;
             --accent-gold: #FFC947;
             --neutral-light: #F8F9FA;
             --neutral-dark: #212529;
+
+            /* Layout rhythm – one place to tune all spacing */
+            --section-y: clamp(2.75rem, 6vw, 5rem);
+            --container-pad: clamp(1rem, 3vw, 1.5rem);
+            --card-radius: 10px;
+        }
+
+        /* ============================================================
+           2. BASE / RESET
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             color: var(--neutral-dark);
             background-color: var(--neutral-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* kills any accidental horizontal scroll */
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
             font-family: 'Playfair Display', serif;
             font-weight: 600;
+            line-height: 1.25;
         }
 
+        /* Anchor targets shouldn't hide behind the sticky navbar */
+        section[id],
+        div[id] {
+            scroll-margin-top: 88px;
+        }
+
+        /* ============================================================
+           3. LAYOUT HELPERS
+           ============================================================ */
+        .section-pad {
+            padding-top: var(--section-y);
+            padding-bottom: var(--section-y);
+        }
+
+        .container {
+            padding-left: var(--container-pad);
+            padding-right: var(--container-pad);
+        }
+
+        /* ============================================================
+           4. NAVBAR
+           ============================================================ */
         .navbar {
             background-color: var(--primary-dark);
-            padding: 1rem 0;
+            padding: 0.75rem 0;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
         .navbar-brand {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.8rem;
+            font-size: clamp(1.45rem, 3vw, 1.8rem);
             color: var(--accent-gold) !important;
+            margin-right: 1rem;
         }
 
-        .nav-link {
-            color: white !important;
+        .navbar-nav .nav-link {
+            color: #fff !important;
             font-weight: 500;
-            margin: 0 0.5rem;
-            transition: color 0.3s;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: color 0.3s, background-color 0.3s;
         }
 
-        .nav-link:hover {
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link:focus-visible {
             color: var(--accent-gold) !important;
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.35rem 0.6rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(255, 201, 71, 0.35);
+        }
+
+        /* On collapsed (mobile/tablet) menus give the panel breathing room */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding-top: 0.75rem;
+                padding-bottom: 0.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                margin-top: 0.75rem;
+            }
+
+            .navbar-nav {
+                margin-bottom: 1rem;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 0.65rem 0.5rem;
+            }
+        }
+
+        /* ============================================================
+           5. BUTTONS
+           ============================================================ */
+        .btn {
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
         }
 
         .btn-primary {
             background-color: var(--primary-light);
             border-color: var(--primary-light);
             padding: 0.6rem 1.5rem;
-            font-weight: 500;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover,
+        .btn-primary:focus {
             background-color: var(--primary-dark);
             border-color: var(--primary-dark);
         }
@@ -82,64 +174,89 @@
             border-color: var(--accent-gold);
             color: var(--primary-dark);
             padding: 0.6rem 1.5rem;
-            font-weight: 500;
         }
 
-        .btn-accent:hover {
+        .btn-accent:hover,
+        .btn-accent:focus {
             background-color: #e6b43c;
             border-color: #e6b43c;
             color: var(--primary-dark);
         }
 
+        .btn-outline-primary {
+            color: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+            color: #fff;
+        }
+
+        /* ============================================================
+           6. HERO
+           ============================================================ */
         .hero-section {
-            background: linear-gradient(rgba(10, 25, 49, 0.8), rgba(10, 25, 49, 0.8)), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background:
+                linear-gradient(rgba(10, 25, 49, 0.82), rgba(10, 25, 49, 0.82)),
+                url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            color: white;
-            padding: 8rem 0;
+            background-repeat: no-repeat;
+            color: #fff;
+            padding: clamp(3.5rem, 9vw, 8rem) 0;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
         }
 
+        .hero-section h1 {
+            font-size: clamp(1.9rem, 4.2vw + 0.65rem, 3.3rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-section .lead {
+            font-size: clamp(0.98rem, 1.1vw + 0.6rem, 1.25rem);
+            max-width: 60ch;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ============================================================
+           7. SECTION TITLES
+           ============================================================ */
         .section-title {
             position: relative;
-            margin-bottom: 3rem;
+            margin-bottom: clamp(1.75rem, 4vw, 3rem);
             text-align: center;
+            font-size: clamp(1.5rem, 2.5vw + 0.75rem, 2.25rem);
         }
 
-        .section-title:after {
+        .section-title::after {
             content: '';
             display: block;
             width: 60px;
             height: 3px;
             background: var(--accent-gold);
-            margin: 15px auto;
+            margin: 15px auto 0;
+            border-radius: 2px;
         }
 
-        .feature-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            height: 100%;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .text-accent {
-            color: var(--accent-gold);
-            font-weight: 500;
-        }
-
+        /* ============================================================
+           8. PHOTOGRAPHER CARDS
+           ============================================================ */
         .photographer-card {
+            position: relative;
             text-align: center;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 10px;
-            transition: transform 0.3s;
+            padding: 1.5rem 1.25rem;
+            background: #fff;
+            border-radius: var(--card-radius);
             height: 100%;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
         }
 
         .photographer-card:hover {
@@ -148,55 +265,117 @@
         }
 
         .photographer-img {
-            width: 120px;
-            height: 120px;
+            width: clamp(96px, 12vw, 120px);
+            height: clamp(96px, 12vw, 120px);
             border-radius: 50%;
             object-fit: cover;
             margin: 0 auto 1rem;
             border: 3px solid var(--accent-gold);
         }
 
-        /* Dynamic Gallery Styles */
+        .photographer-card h4 {
+            font-size: clamp(1.05rem, 1.2vw + 0.75rem, 1.35rem);
+            margin-bottom: 0.35rem;
+            overflow-wrap: anywhere;
+        }
+
+        .photographer-card p {
+            margin-bottom: 0.5rem;
+            overflow-wrap: anywhere;
+        }
+
+        .text-accent {
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        /* Gold on white is low-contrast – darken the text accent here */
+        .photographer-card .text-accent {
+            color: #b8860b;
+        }
+
+        /* Verification ribbon */
+        .verified-ribbon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #185ADB, #0A1931);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 2;
+            line-height: 1.4;
+        }
+
+        .verified-ribbon i {
+            margin-right: 3px;
+        }
+
+        .experience-level {
+            color: var(--primary-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .photographer-card .text-warning {
+            color: #f0a500 !important;
+        }
+
+        /* ============================================================
+           9. DYNAMIC GALLERY
+           ============================================================ */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #d8dde3;
+            color: var(--primary-dark);
+            padding: 0.5rem 1.25rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn:focus-visible {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: #fff;
+        }
 
         .dynamic-gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            /* 1 track minimum, grows to fill; never wider than the viewport */
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+            grid-auto-rows: 200px;
+            gap: 1.25rem;
         }
 
         .gallery-item {
             position: relative;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: var(--card-radius);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
-            aspect-ratio: 1;
-        }
-
-        .gallery-item.landscape {
-            grid-column: span 2;
-            aspect-ratio: 16/9;
-        }
-
-        .gallery-item.portrait {
-            grid-row: span 2;
-            aspect-ratio: 9/16;
-        }
-
-        .gallery-item.wide {
-            grid-column: span 2;
-            aspect-ratio: 16/8;
-        }
-
-        .gallery-item.tall {
-            grid-row: span 2;
-            aspect-ratio: 3/4;
-        }
-
-        .gallery-item.square {
-            aspect-ratio: 1;
+            min-width: 0;
+            min-height: 0;
         }
 
         .gallery-item:hover {
@@ -208,27 +387,50 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: all 0.3s ease;
+            transition: transform 0.4s ease;
         }
 
         .gallery-item:hover img {
             transform: scale(1.05);
         }
 
+        /* --- Span variants (row height comes from grid-auto-rows) --- */
+        .gallery-item.square    { grid-column: span 1; grid-row: span 1; }
+        .gallery-item.landscape { grid-column: span 2; grid-row: span 1; }
+        .gallery-item.wide      { grid-column: span 2; grid-row: span 1; }
+        .gallery-item.portrait  { grid-column: span 1; grid-row: span 2; }
+        .gallery-item.tall      { grid-column: span 1; grid-row: span 2; }
+
         .gallery-overlay {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-            color: white;
-            padding: 20px;
+            inset: auto 0 0 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            color: #fff;
+            padding: 16px;
             transform: translateY(100%);
-            transition: all 0.3s ease;
+            transition: transform 0.35s ease;
         }
 
-        .gallery-item:hover .gallery-overlay {
+        .gallery-item:hover .gallery-overlay,
+        .gallery-item:focus-within .gallery-overlay {
             transform: translateY(0);
+        }
+
+        .gallery-overlay h5 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-overlay small {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.78rem;
         }
 
         .category-badge {
@@ -236,176 +438,51 @@
             top: 15px;
             right: 15px;
             background-color: #e74c3c;
-            color: white;
-            padding: 5px 15px;
+            color: #fff;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
+            line-height: 1.4;
+            z-index: 2;
         }
 
         .photographer-badge {
             position: absolute;
             top: 15px;
             left: 15px;
-            background-color: rgba(44, 62, 80, 0.9);
-            color: white;
+            background-color: rgba(44, 62, 80, 0.92);
+            color: #fff;
             padding: 5px 10px;
             border-radius: 15px;
             font-size: 0.7rem;
             font-weight: 500;
+            line-height: 1.4;
+            max-width: 55%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            z-index: 2;
         }
 
         .empty-state {
             text-align: center;
-            padding: 4rem 2rem;
+            padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
         }
 
         .empty-state i {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 6vw, 4rem);
             color: #6c757d;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
-        .gallery-filters {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 2rem;
-        }
-
-        .filter-btn {
-            background-color: white;
-            border: 2px solid #2c3e50;
-            color: #2c3e50;
-            padding: 8px 20px;
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .filter-btn:hover,
-        .filter-btn.active {
-            background-color: #2c3e50;
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .dynamic-gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-item.landscape,
-            .gallery-item.wide {
-                grid-column: 1;
-            }
-
-            .gallery-item.portrait,
-            .gallery-item.tall {
-                grid-row: 1;
-            }
-        }
-
-        /* Verification Ribbon */
-        .verified-ribbon {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: linear-gradient(135deg, #185ADB, #0A1931);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 15px;
-            font-size: 10px;
-            font-weight: 600;
-            z-index: 2;
-        }
-
-        .verified-ribbon i {
-            margin-right: 3px;
-        }
-
-        /* Experience Level */
-        .experience-level {
-            color: #185ADB;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        .photographer-card {
-            position: relative;
-            text-align: center;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 10px;
-            transition: transform 0.3s;
-            height: 100%;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay h5 {
-            color: white;
-            margin-bottom: 0.5rem;
-        }
-
-        .gallery-overlay p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
-            margin-bottom: 0;
-        }
-
-        /* Different aspect ratios for gallery items */
-        .landscape {
-            grid-column: span 2;
-        }
-
-        .portrait {
-            grid-row: span 2;
-        }
-
-        .square {
-            /* Default is square, no additional styling needed */
-        }
-
-        .wide {
-            grid-column: span 3;
-        }
-
-        .tall {
-            grid-row: span 2;
-        }
-
-        .gallery-filters {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .filter-btn {
-            background: white;
-            border: 1px solid #ddd;
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: var(--primary-light);
-            color: white;
-            border-color: var(--primary-light);
-        }
-
+        /* ============================================================
+           10. TESTIMONIALS
+           ============================================================ */
         .testimonial-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
+            background: #fff;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            border-radius: var(--card-radius);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             height: 100%;
         }
@@ -415,30 +492,70 @@
             padding-left: 2rem;
         }
 
-        .testimonial-text:before {
+        .testimonial-text::before {
             content: "”";
-            /* closing quote */
             font-family: 'Playfair Display', serif;
             font-size: 4rem;
             color: var(--accent-gold);
             position: absolute;
-            left: -1rem;
-            top: -1rem;
+            left: -0.75rem;
+            top: -1.25rem;
             line-height: 1;
+            pointer-events: none;
         }
 
+        .testimonial-text p {
+            margin-bottom: 0;
+            font-size: 0.97rem;
+        }
+
+        /* ============================================================
+           11. CTA
+           ============================================================ */
         .cta-section {
-            background: linear-gradient(rgba(10, 25, 49, 0.9), rgba(10, 25, 49, 0.9)), url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background:
+                linear-gradient(rgba(10, 25, 49, 0.9), rgba(10, 25, 49, 0.9)),
+                url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            color: white;
-            padding: 6rem 0;
+            background-repeat: no-repeat;
+            color: #fff;
+            padding: var(--section-y) 0;
+            text-align: center;
         }
 
+        .cta-section h2 {
+            font-size: clamp(1.5rem, 2.5vw + 0.75rem, 2.25rem);
+        }
+
+        .cta-section .lead {
+            font-size: clamp(0.95rem, 1vw + 0.6rem, 1.15rem);
+        }
+
+        /* ============================================================
+           12. FOOTER
+           ============================================================ */
         footer {
             background-color: var(--primary-dark);
-            color: white;
-            padding: 4rem 0 2rem;
+            color: #fff;
+            padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.5rem, 3vw, 2rem);
+        }
+
+        footer h3 {
+            font-size: clamp(1.35rem, 2vw, 1.75rem);
+        }
+
+        footer h5 {
+            font-size: 1.05rem;
+        }
+
+        footer a.text-white:hover {
+            color: var(--accent-gold) !important;
+        }
+
+        footer ul li a {
+            display: inline-block;
+            padding: 0.15rem 0;
         }
 
         .social-icon {
@@ -449,9 +566,10 @@
             height: 40px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.1);
-            color: white;
+            color: #fff;
             margin-right: 0.5rem;
-            transition: background 0.3s;
+            margin-bottom: 0.5rem;
+            transition: background 0.3s, color 0.3s;
         }
 
         .social-icon:hover {
@@ -459,22 +577,154 @@
             color: var(--primary-dark);
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
+        /* ============================================================
+           13. RESPONSIVE BREAKPOINTS
+           ============================================================ */
 
-            .landscape,
-            .wide {
-                grid-column: span 1;
+        /* ---- Large desktop (≥1400px) ---- */
+        @media (min-width: 1400px) {
+            .dynamic-gallery {
+                grid-auto-rows: 210px;
+            }
+        }
+
+        /* ---- Laptop (1200px – 1399px) ---- */
+        @media (max-width: 1399.98px) {
+            .dynamic-gallery {
+                grid-auto-rows: 190px;
+            }
+        }
+
+        /* ---- Small laptop / large tablet (992px – 1199px) ---- */
+        @media (max-width: 1199.98px) {
+            .dynamic-gallery {
+                grid-auto-rows: 175px;
+            }
+        }
+
+        /* ---- Tablet (768px – 991px) ---- */
+        @media (max-width: 991.98px) {
+            .dynamic-gallery {
+                grid-auto-rows: 160px;
+                gap: 1rem;
             }
 
-            .portrait,
-            .tall {
+            .hero-section {
+                min-height: auto;
+            }
+        }
+
+        /* ---- Large phone / small tablet (576px – 767px) ----
+           Two uniform columns; all span variants collapse so no
+           orphaned grid cells can appear. */
+        @media (max-width: 767.98px) {
+            .dynamic-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 140px;
+                gap: 0.875rem;
+            }
+
+            .gallery-item.landscape,
+            .gallery-item.wide,
+            .gallery-item.portrait,
+            .gallery-item.tall {
+                grid-column: span 1;
                 grid-row: span 1;
             }
 
+            .gallery-overlay {
+                padding: 12px;
+            }
+
+            .gallery-overlay h5 {
+                font-size: 0.95rem;
+            }
+
+            .gallery-overlay p {
+                display: none;
+            }
+
+            .category-badge {
+                top: 10px;
+                right: 10px;
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+
+            .photographer-badge {
+                top: 10px;
+                left: 10px;
+                padding: 4px 8px;
+                font-size: 0.64rem;
+            }
+        }
+
+        /* ---- Phone (≤575px) ----
+           Single column, taller cards so photos still read well. */
+        @media (max-width: 575.98px) {
             .dynamic-gallery {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                grid-auto-rows: 150px;
+                grid-template-columns: 1fr;
+                grid-auto-rows: 220px;
+                gap: 0.875rem;
+            }
+
+            .filter-btn {
+                padding: 0.42rem 0.95rem;
+                font-size: 0.82rem;
+            }
+
+            .gallery-filters {
+                gap: 0.45rem;
+            }
+
+            .photographer-card {
+                padding: 1.25rem 1rem;
+            }
+
+            .testimonial-text {
+                padding-left: 1.5rem;
+            }
+
+            .testimonial-text::before {
+                font-size: 3rem;
+                left: -0.5rem;
+                top: -1rem;
+            }
+
+            /* Buttons that sit side by side on desktop stack nicely */
+            .btn-lg {
+                font-size: 1rem;
+                padding: 0.7rem 1.25rem;
+            }
+        }
+
+        /* ---- Touch devices: hover-only overlays are unusable ----
+           Show the caption permanently and keep it compact. */
+        @media (hover: none) {
+            .gallery-overlay {
+                transform: translateY(0);
+                padding: 12px;
+                background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.88));
+            }
+
+            .gallery-overlay p {
+                display: none;
+            }
+
+            .gallery-overlay h5 {
+                font-size: 0.95rem;
+                margin-bottom: 0.15rem;
+            }
+        }
+
+        /* ---- Reduced motion ---- */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
@@ -484,8 +734,9 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="#">HireLens</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand" href="#homepage">HireLens</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -506,8 +757,9 @@
                         <a class="nav-link" href="{% url 'user_login' %}">My Bookings</a>
                     </li>
                 </ul>
-                <div class="ms-lg-3 mt-3 mt-lg-0">
-                    <a href="{% url 'user_login' %}" class="btn btn-accent me-2">Sign In</a>
+                <!-- Full-width stacked buttons on mobile, inline on desktop -->
+                <div class="ms-lg-3 mt-3 mt-lg-0 d-grid gap-2 d-lg-flex align-items-lg-center">
+                    <a href="{% url 'user_login' %}" class="btn btn-accent">Sign In</a>
                     <a href="{% url 'user_reg' %}" class="btn btn-primary">Join Now</a>
                 </div>
             </div>
@@ -516,15 +768,15 @@
 
     <!-- Hero Section -->
     <section class="hero-section" id="homepage">
-        <div id="homesection" class="container">
+        <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-7">
-                    <h1 class="display-4 fw-bold mb-4">Where Photographers & Clients Connect</h1>
-                    <p class="lead mb-4">Join our exclusive community of professional photographers and find your
+                <div class="col-12 col-lg-7">
+                    <h1 class="fw-bold">Where Photographers &amp; Clients Connect</h1>
+                    <p class="lead">Join our exclusive community of professional photographers and find your
                         perfect match for any occasion.</p>
-                    <div class="ms-lg-3 mt-3 mt-lg-0">
-                        <a href="{% url 'user_login' %}" class="btn btn-accent me-2">Find Photographers</a>
-                        <a href="{% url 'photographerreg' %}" class="btn btn-primary">Join as a photographer</a>
+                    <div class="d-grid gap-3 d-sm-flex mt-4">
+                        <a href="{% url 'user_login' %}" class="btn btn-accent">Find Photographers</a>
+                        <a href="{% url 'photographerreg' %}" class="btn btn-primary">Join as a Photographer</a>
                     </div>
                 </div>
                 <div class="col-lg-5 d-none d-lg-block">
@@ -535,18 +787,18 @@
     </section>
 
     <!-- Featured Photographers Section -->
-    <section class="py-5 bg-light" id="findphotographer">
-        <div class="container py-5">
+    <section class="section-pad bg-light" id="findphotographer">
+        <div class="container">
             <h2 class="section-title">Featured Photographers</h2>
-            <div class="row g-4">
+            <div class="row g-3 g-md-4">
                 {% for photographer in photographers %}
-                <div class="col-md-6 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
                     <div class="photographer-card">
                         {% if photographer.photographerimage %}
                         <img src="{{ photographer.photographerimage.url }}" alt="{{ photographer.fullname }}"
-                            class="photographer-img">
+                            class="photographer-img" loading="lazy">
                         {% else %}
-                        <img src="https://via.placeholder.com/150" alt="No Image" class="photographer-img">
+                        <img src="https://via.placeholder.com/150" alt="No Image" class="photographer-img" loading="lazy">
                         {% endif %}
 
                         <!-- Verification Badge -->
@@ -567,10 +819,10 @@
                         <p><i class="fas fa-map-marker-alt me-2"></i>{{ photographer.location }}</p>
                         <p class="small text-muted"><i class="fas fa-camera me-2"></i>{{ photographer.camera }}</p>
 
-                        <div class="text-warning mb-2">
+                        <div class="text-warning mb-3">
                             {% with rating=photographer.rating|default:4.5 %}
                             {% for i in "12345" %}
-                            {% if forloop.counter <= rating %} <i class="fas fa-star"></i>
+                            {% if forloop.counter <= rating %}<i class="fas fa-star"></i>
                                 {% else %}
                                 <i class="far fa-star"></i>
                                 {% endif %}
@@ -579,13 +831,8 @@
                                 {% endwith %}
                         </div>
 
-                        <!-- FIXED: Use photographer.id or photographer.username -->
-                        {% if photographer.id %}
-                        <a href="{% url 'user_login' %}" class="btn btn-outline-primary btn-sm">View
-                            Portfolio</a>
-                        {% else %}
-                        <a href="{% url 'user_login' %}" class="btn btn-outline-primary btn-sm">View Portfolio</a>
-                        {% endif %}
+                        <a href="{% url 'user_login' %}" class="btn btn-outline-primary btn-sm w-100 w-sm-auto">
+                            View Portfolio</a>
                     </div>
                 </div>
                 {% empty %}
@@ -599,9 +846,10 @@
             </div>
         </div>
     </section>
+
     <!-- Dynamic Gallery Section -->
-    <section class="py-5">
-        <div class="container py-5">
+    <section class="section-pad">
+        <div class="container">
             <h2 class="section-title">Community Showcase</h2>
 
             <!-- Gallery Filters -->
@@ -620,8 +868,8 @@
             <div class="dynamic-gallery" id="communityShowcase">
                 {% if community_gallery %}
                 {% for item in community_gallery %}
-                <div class="gallery-item {{ item.layout_class }}" data-category="{{ item.category }}">
-                    <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy">
+                <div class="gallery-item {{ item.layout_class|default:'square' }}" data-category="{{ item.category }}">
+                    <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" decoding="async">
                     <div class="category-badge">{{ item.category|title }}</div>
                     <div class="photographer-badge">{{ item.photographerName }}</div>
                     <div class="gallery-overlay">
@@ -635,7 +883,7 @@
                 <div class="empty-state" style="grid-column: 1 / -1;">
                     <i class="fas fa-images"></i>
                     <h3 class="text-muted">Community Gallery is Empty</h3>
-                    <p class="text-muted">Check back later for amazing photography from our community!</p>
+                    <p class="text-muted mb-0">Check back later for amazing photography from our community!</p>
                 </div>
                 {% endif %}
             </div>
@@ -647,11 +895,11 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="py-5 bg-light">
-        <div class="container py-5">
+    <section class="section-pad bg-light">
+        <div class="container">
             <h2 class="section-title">What Our Community Says</h2>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="testimonial-card">
                         <div class="testimonial-text mb-3">
                             <p>HireLens transformed my photography business. I've connected with amazing clients and my
@@ -659,7 +907,8 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                                alt="User" class="rounded-circle me-3" width="50">
+                                alt="Emma Wilson" class="rounded-circle me-3 flex-shrink-0" width="50" height="50"
+                                loading="lazy">
                             <div>
                                 <h6 class="mb-0">Emma Wilson</h6>
                                 <small class="text-muted">Professional Photographer</small>
@@ -667,7 +916,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="testimonial-card">
                         <div class="testimonial-text mb-3">
                             <p>Found the perfect wedding photographer through HireLens. The process was smooth and the
@@ -675,7 +924,8 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                                alt="User" class="rounded-circle me-3" width="50">
+                                alt="James Anderson" class="rounded-circle me-3 flex-shrink-0" width="50" height="50"
+                                loading="lazy">
                             <div>
                                 <h6 class="mb-0">James Anderson</h6>
                                 <small class="text-muted">Client</small>
@@ -683,7 +933,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 col-lg-4">
+                <div class="col-12 col-lg-4">
                     <div class="testimonial-card">
                         <div class="testimonial-text mb-3">
                             <p>As a photography enthusiast, I've learned so much from the HireLens community. The
@@ -691,7 +941,8 @@
                         </div>
                         <div class="d-flex align-items-center">
                             <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                                alt="User" class="rounded-circle me-3" width="50">
+                                alt="Sophia Martinez" class="rounded-circle me-3 flex-shrink-0" width="50" height="50"
+                                loading="lazy">
                             <div>
                                 <h6 class="mb-0">Sophia Martinez</h6>
                                 <small class="text-muted">Community Member</small>
@@ -707,13 +958,12 @@
     <section class="cta-section">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-8 text-center">
+                <div class="col-12 col-lg-8">
                     <h2 class="mb-4">Ready to Join Our Community?</h2>
                     <p class="lead mb-5">Whether you're a photographer looking to showcase your work or someone seeking
                         photographic talent, HireLens is the perfect platform for you.</p>
-                    <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                    <div class="d-grid d-sm-flex justify-content-center gap-3">
                         <a href="{% url 'photographerreg' %}" class="btn btn-accent btn-lg">Create Account</a>
-                        <!-- <a href="#" class="btn btn-outline-light btn-lg">Learn More</a> -->
                     </div>
                 </div>
             </div>
@@ -723,53 +973,44 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4 mb-lg-0">
-                    <h3 class="text-accent mb-4">HireLens</h3>
-                    <p>The premier platform connecting photography professionals with clients worldwide.</p>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h3 class="text-accent mb-3">HireLens</h3>
+                    <p class="mb-0">The premier platform connecting photography professionals with clients worldwide.
+                    </p>
                     <div class="mt-4">
-                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
                     </div>
                 </div>
-                <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
-                    <h5 class="text-accent mb-4">For Clients</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#findphotographer" class="text-white text-decoration-none">Find Photographers</a></li>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-accent mb-3">For Clients</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="#findphotographer"
+                                class="text-white text-decoration-none">Find Photographers</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">How it Works</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Pricing</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Testimonials</a></li>
                     </ul>
                 </div>
-                <div class="col-sm-4 col-lg-2 mb-4 mb-sm-0">
-                    <h5 class="text-accent mb-4">For Photographers</h5>
-                    <ul class="list-unstyled">
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-accent mb-3">For Photographers</h5>
+                    <ul class="list-unstyled mb-0">
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Create Profile</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Membership</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Resources</a></li>
                         <li class="mb-2"><a href="#" class="text-white text-decoration-none">Success Stories</a></li>
                     </ul>
                 </div>
-                <!-- <div class="col-sm-4 col-lg-4">
-                    <h5 class="text-accent mb-4">Newsletter</h5>
-                    <p class="text-white">Subscribe to receive updates and photography tips.</p>
-                    <form>
-                        <div class="input-group mb-3">
-                            <input type="email" class="form-control" placeholder="Your email address"
-                                aria-label="Email">
-                            <button class="btn btn-accent" type="button">Subscribe</button>
-                        </div>
-                    </form>
-                </div> -->
             </div>
             <hr class="my-4 bg-light">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="text-white mb-0">&copy; 2025 HireLens. All rights reserved.</p>
+            <div class="row g-2">
+                <div class="col-12 col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 HireLens. All rights reserved.</p>
                 </div>
-                <div class="col-md-6 text-center text-md-end">
+                <div class="col-12 col-md-6 text-center text-md-end">
                     <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
                     <a href="#" class="text-white text-decoration-none">Terms of Service</a>
                 </div>
@@ -784,24 +1025,22 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const galleryContainer = document.getElementById('communityShowcase');
-            const filterButtons = document.querySelectorAll('.filter-btn');
+            if (!galleryContainer) return;
 
-            // Filter gallery items
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = galleryContainer.querySelectorAll('.gallery-item');
+
             filterButtons.forEach(button => {
                 button.addEventListener('click', function () {
-                    // Update active button
                     filterButtons.forEach(btn => btn.classList.remove('active'));
                     this.classList.add('active');
 
                     const filter = this.getAttribute('data-filter');
-                    const galleryItems = galleryContainer.querySelectorAll('.gallery-item');
 
                     galleryItems.forEach(item => {
-                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                            item.style.display = 'block';
-                        } else {
-                            item.style.display = 'none';
-                        }
+                        const matches = filter === 'all' || item.getAttribute('data-category') === filter;
+                        // '' restores the CSS default instead of forcing display:block
+                        item.style.display = matches ? '' : 'none';
                     });
                 });
             });
